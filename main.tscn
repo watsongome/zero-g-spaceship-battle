@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cy27jf86hjo6p"]
+
+[ext_resource type="PackedScene" uid="uid://db8qhfd6kvs4n" path="res://player_ship.tscn" id="1_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+
+[node name="Main" type="Node3D" unique_id=509893554]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1532866583]
+transform = Transform3D(0.9999929, 0, -0.0037766462, 0, 1, 0, 0.0037766462, 0, 0.9999929, 0, 0, 0)
+
+[node name="Ship" parent="." unique_id=1542929570 instance=ExtResource("1_ig7tw")]
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=1214215193]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles" unique_id=2130615448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Obstacles" unique_id=1288760497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Obstacles" unique_id=75027499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
+mesh = SubResource("BoxMesh_1bvp3")
