@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://db8qhfd6kvs4n"]
 
 [ext_resource type="Script" uid="uid://b2sd0ughbu5v5" path="res://ship.gd" id="1_q2qul"]
-
-[sub_resource type="PrismMesh" id="PrismMesh_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://8o72sxpylfcd" path="res://assets/ships/Bob/glTF/Bob.gltf" id="2_gbmm3"]
+[ext_resource type="Script" uid="uid://dbjo2544svfc5" path="res://chase_camera.gd" id="3_7vdj4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q2qul"]
 radius = 1.5
@@ -12,11 +12,14 @@ script = ExtResource("1_q2qul")
 
 [node name="ModelPivot" type="Node3D" parent="." unique_id=1917490476]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelPivot" unique_id=744171879]
-mesh = SubResource("PrismMesh_0xm2m")
+[node name="Bob2" parent="ModelPivot" unique_id=547519346 instance=ExtResource("2_gbmm3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1528789301]
 shape = SubResource("SphereShape3D_q2qul")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=16350184]
-transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 3, 10)
+[node name="CameraRig" type="Node3D" parent="." unique_id=273934376]
+script = ExtResource("3_7vdj4")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=16350184]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0)
