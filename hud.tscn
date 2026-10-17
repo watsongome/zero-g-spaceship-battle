@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c1ygo8aa36jag"]
+
+[ext_resource type="Script" uid="uid://cfqdphuu0qxvs" path="res://touch_joystick.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://cr5lkdyf66fqs" path="res://hud.gd" id="1_rftc2"]
+[ext_resource type="Texture2D" uid="uid://cg7brq7010coa" path="res://assets/ui/joysticks/joystick_circle_pad_a.png" id="2_8sq4i"]
+[ext_resource type="Texture2D" uid="uid://it15mhpbxauq" path="res://assets/ui/joysticks/joystick_circle_nub_a.png" id="3_640wx"]
+[ext_resource type="Texture2D" uid="uid://djn8588yppvh4" path="res://assets/ui/button_circle.png" id="4_a2258"]
+[ext_resource type="Texture2D" uid="uid://bxmfyemsp0k4x" path="res://assets/ui/button_circle_highlight.png" id="5_1xsix"]
+[ext_resource type="Texture2D" uid="uid://b3y0exqvq4cng" path="res://assets/ui/icon_fire.png" id="6_1xsix"]
+
+[node name="Hud" type="CanvasLayer" unique_id=2080821049]
+script = ExtResource("1_rftc2")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=143238881]
+offset_right = 150.0
+offset_bottom = 15.0
+show_percentage = false
+
+[node name="TouchJoystick" type="Control" parent="." unique_id=1888480713]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 400.0
+offset_right = 240.0
+offset_bottom = 600.0
+script = ExtResource("1_37p78")
+
+[node name="Pad" type="TextureRect" parent="TouchJoystick" unique_id=207717383]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 200.0
+texture = ExtResource("2_8sq4i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nub" type="TextureRect" parent="TouchJoystick" unique_id=756912749]
+layout_mode = 0
+offset_right = 90.0
+offset_bottom = 90.0
+texture = ExtResource("3_640wx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FireAnchor" type="Control" parent="." unique_id=33933718]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 110.0
+offset_bottom = 110.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="FireAnchor" unique_id=337161156]
+position = Vector2(-112, -108)
+texture_normal = ExtResource("4_a2258")
+texture_pressed = ExtResource("5_1xsix")
+action = "fire"
+
+[node name="FireIcon" type="Sprite2D" parent="FireAnchor/TouchScreenButton" unique_id=1624206813]
+position = Vector2(65, 55)
+texture = ExtResource("6_1xsix")

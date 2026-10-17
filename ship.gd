@@ -1,20 +1,33 @@
+class_name Ship
 extends CharacterBody3D
 ## Player spaceship: constant forward thrust, steering and visual banking.
+
+signal health_changed(current: int, maximum: int)
+signal died
 
 @export var max_speed: float = 40.0
 @export var acceleration: float = 20.0
 @export var turn_rate: float = 1.8  # radians per second at full stick
 @export var bank_angle: float = 0.6  # radians of visual roll at full stick
 @export var bank_smoothing: float = 6.0
+@export var laser_scene: PackedScene
+@export var fire_interval: float = 0.15
+
+@export var max_health: int = 100
+var health: int = 0
 
 var _current_speed: float = 0.0
+var _fire_cooldown: float = 0.0
 
+# temporary
 @onready var _model_pivot: Node3D = $ModelPivot
+@onready var _muzzle: Marker3D = $Muzzle
 
 
 func _ready() -> void:
 	# Space has no floor, so turn off the "grounded" assumptions.
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	health = max_health
 
 
 func _physics_process(delta: float) -> void:
@@ -35,7 +48,31 @@ func _physics_process(delta: float) -> void:
 	_model_pivot.rotation.z = lerp_angle(
 		_model_pivot.rotation.z, target_roll, bank_smoothing * delta
 	)
+	
+	_fire_cooldown -= delta
+	if Input.is_action_pressed("fire") and _fire_cooldown <= 0.0:
+		_fire()
+		
+		
+	# TEMPORARY test: delete once enemies can hurt the player.
+	if Input.is_action_just_pressed("debug_damage"):
+		take_damage(10)
+	
+func _fire() -> void:
+	_fire_cooldown = fire_interval
+	var laser := laser_scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(laser)
+	laser.global_transform = _muzzle.global_transform
 
+# temporary
+func take_damage(amount: int) -> void:
+	if health <= 0:
+		return
+	health = maxi(health - amount, 0)
+	health_changed.emit(health, max_health)
+	if health == 0:
+		died.emit()
+	
 
 func _read_steering() -> Vector2:
 	# Keyboard for now; the touch joystick will replace this function.
