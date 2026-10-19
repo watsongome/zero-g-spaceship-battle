@@ -4,12 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://db8qhfd6kvs4n" path="res://player_ship.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://c1ygo8aa36jag" path="res://hud.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dor0cp10fbcl4" path="res://target.tscn" id="3_h2yge"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bgh82g22eql6g" path="res://obstacle.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node3D" unique_id=509893554]
 script = ExtResource("1_1bvp3")
@@ -19,21 +14,14 @@ transform = Transform3D(0.9999929, 0, -0.0037766462, 0, 1, 0, 0.0037766462, 0, 0
 
 [node name="Ship" parent="." unique_id=1542929570 instance=ExtResource("1_ig7tw")]
 
-[node name="Obstacles" type="Node3D" parent="." unique_id=1214215193]
+[node name="Obstacle" parent="." unique_id=1552525552 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles" unique_id=2130615448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
-mesh = SubResource("BoxMesh_0xm2m")
+[node name="Obstacle2" parent="." unique_id=1143468862 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -120)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Obstacles/MeshInstance3D" unique_id=989356315]
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Obstacles" unique_id=1288760497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
-mesh = SubResource("BoxMesh_h2yge")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Obstacles" unique_id=75027499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
-mesh = SubResource("BoxMesh_1bvp3")
+[node name="Obstacle3" parent="." unique_id=406973617 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, -180)
 
 [node name="Hud" parent="." unique_id=2080821049 instance=ExtResource("2_0xm2m")]
 

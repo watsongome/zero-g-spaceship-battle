@@ -1,6 +1,6 @@
 class_name Ship
 extends CharacterBody3D
-## Player spaceship: constant forward thrust, steering and visual banking.
+## Player spaceship: constant forward thrust, steering, banking and lasers.
 
 signal health_changed(current: int, maximum: int)
 signal died
@@ -11,17 +11,23 @@ signal died
 @export var bank_angle: float = 0.6  # radians of visual roll at full stick
 @export var bank_smoothing: float = 6.0
 @export var laser_scene: PackedScene
-@export var fire_interval: float = 0.15
-
+@export var fire_interval: float = 0.10
+@export var crash_damage: int = 15
+@export var invulnerable_time: float = 0.75
 @export var max_health: int = 100
+
 var health: int = 0
 
 var _current_speed: float = 0.0
 var _fire_cooldown: float = 0.0
+var _invulnerable_timer: float = 0.0
+var _was_touching: bool = false
 
-# temporary
 @onready var _model_pivot: Node3D = $ModelPivot
 @onready var _muzzle: Marker3D = $Muzzle
+@onready var _laser_sound: AudioStreamPlayer = $LaserSound
+@onready var _crash_sound: AudioStreamPlayer = $CrashSound
+@onready var _muzzle_flash: CPUParticles3D = $Muzzle/MuzzleFlash
 
 
 func _ready() -> void:
@@ -43,28 +49,24 @@ func _physics_process(delta: float) -> void:
 	velocity = -global_transform.basis.z * _current_speed
 	move_and_slide()
 
+	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
+	_check_crash()
+
 	# Tilt only the model, so the camera and collision stay level.
 	var target_roll := -steer.x * bank_angle
 	_model_pivot.rotation.z = lerp_angle(
 		_model_pivot.rotation.z, target_roll, bank_smoothing * delta
 	)
-	
+
 	_fire_cooldown -= delta
 	if Input.is_action_pressed("fire") and _fire_cooldown <= 0.0:
 		_fire()
-		
-		
+
 	# TEMPORARY test: delete once enemies can hurt the player.
 	if Input.is_action_just_pressed("debug_damage"):
 		take_damage(10)
-	
-func _fire() -> void:
-	_fire_cooldown = fire_interval
-	var laser := laser_scene.instantiate() as Node3D
-	get_tree().current_scene.add_child(laser)
-	laser.global_transform = _muzzle.global_transform
 
-# temporary
+
 func take_damage(amount: int) -> void:
 	if health <= 0:
 		return
@@ -72,7 +74,29 @@ func take_damage(amount: int) -> void:
 	health_changed.emit(health, max_health)
 	if health == 0:
 		died.emit()
-	
+
+
+func _fire() -> void:
+	_fire_cooldown = fire_interval
+	var laser := laser_scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(laser)
+	laser.global_transform = _muzzle.global_transform
+	_laser_sound.pitch_scale = randf_range(0.9, 1.1)
+	_laser_sound.play()
+	_muzzle_flash.restart()
+
+
+func _check_crash() -> void:
+	var touching := get_slide_collision_count() > 0
+	var is_new_impact := touching and not _was_touching
+	_was_touching = touching
+	if not is_new_impact or _invulnerable_timer > 0.0:
+		return
+	_invulnerable_timer = invulnerable_time
+	_current_speed *= 0.3  # lose most of the speed on impact
+	take_damage(crash_damage)
+	_crash_sound.play()
+
 
 func _read_steering() -> Vector2:
 	# Keyboard for now; the touch joystick will replace this function.

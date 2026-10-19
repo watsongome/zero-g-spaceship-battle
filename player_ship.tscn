@@ -4,6 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://8o72sxpylfcd" path="res://assets/ships/Bob/glTF/Bob.gltf" id="2_gbmm3"]
 [ext_resource type="PackedScene" uid="uid://cfys3m4jp3rdp" path="res://laser.tscn" id="2_m3v2r"]
 [ext_resource type="Script" uid="uid://dbjo2544svfc5" path="res://chase_camera.gd" id="3_7vdj4"]
+[ext_resource type="AudioStream" uid="uid://0qfh7xt77mkc" path="res://assets/audio/sfx/laserRetro_001.ogg" id="3_gk68h"]
+[ext_resource type="AudioStream" uid="uid://bviqpunn8pnoi" path="res://assets/audio/sfx/impactMetal_003.ogg" id="4_sod33"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sod33"]
+shading_mode = 0
+albedo_color = Color(0.98039216, 0.2627451, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sod33"]
+material = SubResource("StandardMaterial3D_sod33")
+radius = 0.15
+height = 0.3
+radial_segments = 8
+rings = 4
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q2qul"]
 radius = 1.5
@@ -13,8 +26,27 @@ collision_layer = 2
 script = ExtResource("1_q2qul")
 laser_scene = ExtResource("2_m3v2r")
 
+[node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1251786989]
+stream = ExtResource("3_gk68h")
+max_polyphony = 4
+
+[node name="CrashSound" type="AudioStreamPlayer" parent="." unique_id=232246595]
+stream = ExtResource("4_sod33")
+
 [node name="Muzzle" type="Marker3D" parent="." unique_id=397034549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="MuzzleFlash" type="CPUParticles3D" parent="Muzzle" unique_id=1231909028]
+emitting = false
+lifetime = 0.12
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_sod33")
+direction = Vector3(0, 0, -1)
+spread = 40.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
 
 [node name="ModelPivot" type="Node3D" parent="." unique_id=1917490476]
 
