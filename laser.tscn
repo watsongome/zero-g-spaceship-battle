@@ -7,7 +7,7 @@ size = Vector3(0.3, 0.3, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn5yt"]
 shading_mode = 0
-albedo_color = Color(0.98039216, 0.2627451, 0, 1)
+albedo_color = Color(1, 0.27058825, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8rpid"]
 material = SubResource("StandardMaterial3D_fn5yt")
@@ -15,7 +15,7 @@ size = Vector3(0.15, 0.15, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vqwg"]
 shading_mode = 0
-albedo_color = Color(0.98039216, 0.2627451, 0, 1)
+albedo_color = Color(1, 0.27058825, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_fn5yt"]
 material = SubResource("StandardMaterial3D_6vqwg")
