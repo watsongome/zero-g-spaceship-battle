@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bgh82g22eql6g"]
 
+[ext_resource type="PackedScene" uid="uid://b0fdgf5nd6csp" path="res://src/voxelization_target.tscn" id="1_sl1jc"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpid"]
 size = Vector3(10, 10, 10)
 
@@ -17,3 +19,8 @@ shape = SubResource("BoxShape3D_8rpid")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1420794986]
 mesh = SubResource("BoxMesh_qcbvg")
+
+[node name="VoxelizationTarget" parent="." unique_id=6702371 instance=ExtResource("1_sl1jc")]
+visible = true
+
+[editable path="VoxelizationTarget"]
