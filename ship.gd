@@ -34,6 +34,7 @@ func _ready() -> void:
 	# Space has no floor, so turn off the "grounded" assumptions.
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	health = max_health
+	add_to_group("player")
 
 
 func _physics_process(delta: float) -> void:

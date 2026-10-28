@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bqtimqr7uxi0x"]
 
 [ext_resource type="Script" uid="uid://c25cq6myqeojb" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="PackedScene" uid="uid://jyr8rwllpswo" path="res://enemy_laser.tscn" id="2_3yqyl"]
 [ext_resource type="PackedScene" uid="uid://d14ggwbtqxilk" path="res://assets/ships/Challenger/glTF/Challenger.gltf" id="2_4gyqm"]
+[ext_resource type="Script" uid="uid://bquy88c43oh6n" path="res://enemy_state_machine.gd" id="3_epg4t"]
+[ext_resource type="Script" uid="uid://03ieenmju4d" path="res://wander_state.gd" id="4_3yqyl"]
+[ext_resource type="Script" uid="uid://cc6npn1gptam6" path="res://chase_state.gd" id="5_wujgv"]
+[ext_resource type="Script" uid="uid://dce48tfmy4dsn" path="res://attack_state.gd" id="7_wujgv"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sl1jc"]
-radius = 2.0
+radius = 6.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7k104"]
 shading_mode = 0
@@ -20,7 +25,9 @@ rings = 4
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_7k104")
-max_health = null
+max_speed = 30.0
+laser_scene = ExtResource("2_3yqyl")
+aim_error = 2.0
 
 [node name="ModelPivot" type="Node3D" parent="." unique_id=1432644943]
 
@@ -31,7 +38,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 shape = SubResource("SphereShape3D_sl1jc")
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=1549948318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 10)
 
 [node name="MuzzleFlash" type="CPUParticles3D" parent="Muzzle" unique_id=9194350]
 emitting = false
@@ -45,3 +52,19 @@ initial_velocity_min = 3.0
 initial_velocity_max = 6.0
 
 [node name="Icon" type="Sprite3D" parent="." unique_id=383312009]
+
+[node name="StateMachine" type="Node" parent="." unique_id=23723641]
+script = ExtResource("3_epg4t")
+metadata/_custom_type_script = "uid://bquy88c43oh6n"
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=51485581]
+script = ExtResource("4_3yqyl")
+metadata/_custom_type_script = "uid://03ieenmju4d"
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=47846526]
+script = ExtResource("5_wujgv")
+metadata/_custom_type_script = "uid://cc6npn1gptam6"
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=324243785]
+script = ExtResource("7_wujgv")
+metadata/_custom_type_script = "uid://dce48tfmy4dsn"

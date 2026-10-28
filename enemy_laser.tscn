@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://jyr8rwllpswo"]
+
+[ext_resource type="Script" uid="uid://6oly5rykjqb5" path="res://laser.gd" id="1_ruhsj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpid"]
+size = Vector3(0.3, 0.3, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn5yt"]
+shading_mode = 0
+albedo_color = Color(0, 0.6901961, 0.13725491, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8rpid"]
+material = SubResource("StandardMaterial3D_fn5yt")
+size = Vector3(0.15, 0.15, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vqwg"]
+shading_mode = 0
+albedo_color = Color(1, 0.27058825, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fn5yt"]
+material = SubResource("StandardMaterial3D_6vqwg")
+radius = 0.08
+height = 0.16
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="Curve_6vqwg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Laser" type="Area3D" unique_id=1366445388]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_ruhsj")
+speed = 90.0
+damage = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1665759217]
+shape = SubResource("BoxShape3D_8rpid")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2093442807]
+mesh = SubResource("BoxMesh_8rpid")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1778291396]
+amount = 14
+lifetime = 0.25
+mesh = SubResource("SphereMesh_fn5yt")
+direction = Vector3(0, 0, 1)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+scale_amount_curve = SubResource("Curve_6vqwg")

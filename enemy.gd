@@ -1,44 +1,51 @@
 class_name Enemy
 extends CharacterBody3D
-## Enemy ship: health, damage, death and steering-based movement.
+## Enemy ship: health, death, movement and weapons. Decisions come from a state machine.
 ## Steering uses the GDQuest Godot Steering AI Framework (MIT licence):
 ## https://github.com/GDQuest/godot-steering-ai-framework
+## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 signal died(enemy: Enemy)
 
 @export var max_health: int = 30
-@export var max_speed: float = 25.0
-@export var max_acceleration: float = 30.0
+@export var max_speed: float = 45.0
+@export var max_acceleration: float = 60.0
+@export var wander_speed_factor: float = 0.5  # fraction of top speed used while wandering
 @export var turn_speed: float = 3.0  # how fast the nose swings to the travel direction
 @export var leash_radius: float = 80.0  # how far from the start point it may wander
+@export var chase_range: float = 100.0  # start chasing when the player is this close
+@export var attack_range: float = 50.0  # start attacking when the player is this close
+@export var lose_range: float = 160.0  # give up the chase beyond this distance
+@export var laser_scene: PackedScene
+@export var fire_interval: float = 0.8
+@export var projectile_speed: float = 90.0  # must match the enemy laser's speed
+@export var aim_error: float = 3.0  # random miss distance in metres
 
 var health: int = 0
+var agent := GSAISteeringAgent.new()
+var home := GSAIAgentLocation.new()
 
-var _agent := GSAISteeringAgent.new()
-var _acceleration := GSAITargetAcceleration.new()
-var _home := GSAIAgentLocation.new()
-var _wander: WanderBehavior
-var _seek_home: GSAISeek
-var _roam: GSAIPriority
+var _fire_cooldown: float = 0.0
+
+@onready var _state_machine: EnemyStateMachine = $StateMachine
+@onready var _muzzle: Marker3D = $Muzzle
 
 
 func _ready() -> void:
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	health = max_health
 	add_to_group("enemy")
-	_setup_steering()
+	agent.linear_speed_max = max_speed
+	agent.linear_acceleration_max = max_acceleration
+	home.position = global_position
+	_state_machine.setup(self)
 
 
 func _physics_process(delta: float) -> void:
-	_update_agent()
-
-	# Head home only when too far away; otherwise Priority falls through to wander.
-	_seek_home.is_enabled = global_position.distance_to(_home.position) > leash_radius
-	_roam.calculate_steering(_acceleration)
-
-	velocity = GSAIUtils.clampedv3(velocity + _acceleration.linear * delta, max_speed)
-	move_and_slide()
-	_face_velocity(delta)
+	_fire_cooldown = maxf(_fire_cooldown - delta, 0.0)
+	agent.position = global_position
+	agent.linear_velocity = velocity
+	_state_machine.physics_update(delta)
 
 
 func take_damage(amount: int) -> void:
@@ -50,30 +57,53 @@ func take_damage(amount: int) -> void:
 		queue_free()
 
 
-func _setup_steering() -> void:
-	_agent.linear_speed_max = max_speed
-	_agent.linear_acceleration_max = max_acceleration
-	_home.position = global_position
-
-	_wander = WanderBehavior.new(_agent)
-	_seek_home = GSAISeek.new(_agent, _home)
-	_seek_home.is_enabled = false
-	_roam = GSAIPriority.new(_agent)
-	_roam.add(_seek_home)
-	_roam.add(_wander)
+func get_player() -> Ship:
+	return get_tree().get_first_node_in_group("player") as Ship
 
 
-func _update_agent() -> void:
-	_agent.position = global_position
-	_agent.linear_velocity = velocity
+func get_navigation() -> FlightNavigation3D:
+	return get_tree().get_first_node_in_group("flight_navigation") as FlightNavigation3D
 
 
-func _face_velocity(delta: float) -> void:
-	if velocity.length_squared() < 1.0:
+## Applies a steering acceleration: speeds up, moves and (optionally) turns the nose.
+func steer(
+	acceleration: GSAITargetAcceleration,
+	delta: float,
+	speed_limit: float = -1.0,
+	face_travel: bool = true
+) -> void:
+	var limit := max_speed if speed_limit < 0.0 else speed_limit
+	velocity = GSAIUtils.clampedv3(velocity + acceleration.linear * delta, limit)
+	move_and_slide()
+	if face_travel:
+		face_direction(velocity, delta)
+
+
+## Swings the nose (-Z) smoothly towards a direction.
+func face_direction(direction: Vector3, delta: float) -> void:
+	if direction.length_squared() < 1.0:
 		return
-	var direction := velocity.normalized()
+	var forward := direction.normalized()
 	# Avoid a degenerate "up" when flying straight up or down.
-	var up := Vector3.UP if absf(direction.y) < 0.99 else Vector3.BACK
-	var target_basis := Basis.looking_at(direction, up)
+	var up := Vector3.UP if absf(forward.y) < 0.99 else Vector3.BACK
+	var target_basis := Basis.looking_at(forward, up)
 	var weight := minf(turn_speed * delta, 1.0)
 	global_transform.basis = global_transform.basis.slerp(target_basis, weight).orthonormalized()
+
+
+## Fires one laser at where the target will be, if the weapon is ready.
+func try_fire_at(target: Node3D, target_velocity: Vector3) -> void:
+	if _fire_cooldown > 0.0 or laser_scene == null:
+		return
+	_fire_cooldown = fire_interval
+
+	var distance := _muzzle.global_position.distance_to(target.global_position)
+	var aim_point := target.global_position + target_velocity * (distance / projectile_speed)
+	aim_point += Vector3(
+		randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)
+	) * aim_error
+
+	var laser := laser_scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(laser)
+	laser.global_position = _muzzle.global_position
+	laser.look_at(aim_point)

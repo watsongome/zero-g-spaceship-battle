@@ -11,13 +11,4 @@ extends Node3D
 
 func _ready() -> void:
 	_hud.bind_ship(_ship)
-	_test_navigation()  # TEMPORARY: remove after the sanity test.
-
-
-func _test_navigation() -> void:
-	var path: PackedVector3Array = _nav.find_path(
-		_path_start.global_position, _path_end.global_position
-	)
-	print("Nav path points: ", path.size())
-	for point in path:
-		print("  ", point)
+	add_to_group("flight_navigation")
