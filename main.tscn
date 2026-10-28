@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dmajisj6wqgj6" path="res://src/greedy_a_star.gd" id="7_5vw27"]
 [ext_resource type="PackedScene" uid="uid://2n2s5bkng6wh" path="res://src/svo_voxelizer.tscn" id="7_272bh"]
 [ext_resource type="Resource" uid="uid://b6udgwsjx1rdj" path="res://main_FlightNavigation3D.res" id="7_kek77"]
+[ext_resource type="PackedScene" uid="uid://bqtimqr7uxi0x" path="res://enemy.tscn" id="10_4c57u"]
 
 [sub_resource type="Resource" id="Resource_272bh"]
 script = ExtResource("7_5vw27")
@@ -50,5 +51,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 
 [node name="PathEnd" type="Marker3D" parent="." unique_id=625515027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
+
+[node name="Enemy" parent="." unique_id=690337254 instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+
+[node name="Enemy2" parent="." unique_id=780925104 instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -70)
 
 [editable path="FlightNavigation3D"]
