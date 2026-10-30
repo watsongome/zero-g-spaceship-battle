@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d14ggwbtqxilk" path="res://assets/ships/Challenger/glTF/Challenger.gltf" id="2_4gyqm"]
 [ext_resource type="Script" uid="uid://bquy88c43oh6n" path="res://enemy_state_machine.gd" id="3_epg4t"]
 [ext_resource type="Script" uid="uid://03ieenmju4d" path="res://wander_state.gd" id="4_3yqyl"]
+[ext_resource type="Texture2D" uid="uid://d30ckhpspg4vb" path="res://assets/icons/crosshair-018.png" id="4_hb8ge"]
 [ext_resource type="Script" uid="uid://cc6npn1gptam6" path="res://chase_state.gd" id="5_wujgv"]
 [ext_resource type="Script" uid="uid://dce48tfmy4dsn" path="res://attack_state.gd" id="7_wujgv"]
 
@@ -38,7 +39,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 shape = SubResource("SphereShape3D_sl1jc")
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=1549948318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -8)
 
 [node name="MuzzleFlash" type="CPUParticles3D" parent="Muzzle" unique_id=9194350]
 emitting = false
@@ -52,6 +53,13 @@ initial_velocity_min = 3.0
 initial_velocity_max = 6.0
 
 [node name="Icon" type="Sprite3D" parent="." unique_id=383312009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+modulate = Color(1, 0.2901961, 0.22745098, 1)
+pixel_size = 0.0005
+billboard = 1
+no_depth_test = true
+fixed_size = true
+texture = ExtResource("4_hb8ge")
 
 [node name="StateMachine" type="Node" parent="." unique_id=23723641]
 script = ExtResource("3_epg4t")

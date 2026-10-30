@@ -63,10 +63,19 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("fire") and _fire_cooldown <= 0.0:
 		_fire()
 
-	# TEMPORARY test: delete once enemies can hurt the player.
-	if Input.is_action_just_pressed("debug_damage"):
-		take_damage(10)
 
+## Applies a ShipStats resource: flight numbers, health and the visible model.
+func apply_stats(stats: ShipStats) -> void:
+	max_speed = stats.max_speed
+	acceleration = stats.acceleration
+	max_health = stats.max_health
+	health = max_health
+	for child in _model_pivot.get_children():
+		child.queue_free()
+	var model := stats.model_scene.instantiate() as Node3D
+	model.rotation_degrees.y = stats.model_rotation_y
+	_model_pivot.add_child(model)
+	
 
 func take_damage(amount: int) -> void:
 	if health <= 0:
@@ -100,5 +109,5 @@ func _check_crash() -> void:
 
 
 func _read_steering() -> Vector2:
-	# Keyboard for now; the touch joystick will replace this function.
+	# The touch joystick presses these same actions, so keyboard and touch both work.
 	return Input.get_vector("steer_left", "steer_right", "steer_up", "steer_down")

@@ -64,3 +64,22 @@ action = "fire"
 [node name="FireIcon" type="Sprite2D" parent="FireAnchor/TouchScreenButton" unique_id=1624206813]
 position = Vector2(65, 55)
 texture = ExtResource("6_1xsix")
+
+[node name="KillLabel" type="Label" parent="." unique_id=54377032]
+offset_right = 1.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="." unique_id=191771142]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1.0
+offset_bottom = 23.0
+grow_horizontal = 0
+horizontal_alignment = 2
+
+[node name="MessageLabel" type="Label" parent="." unique_id=1160046643]
+offset_right = 1.0
+offset_bottom = 23.0
+horizontal_alignment = 1

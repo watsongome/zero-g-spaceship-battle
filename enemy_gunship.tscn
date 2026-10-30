@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dunp7mumey3vj"]
+
+[ext_resource type="Script" uid="uid://c25cq6myqeojb" path="res://enemy.gd" id="1_yg5nr"]
+[ext_resource type="PackedScene" uid="uid://cjpw2wk48lr6g" path="res://enemy_heavy_laser.tscn" id="2_yg5nr"]
+[ext_resource type="PackedScene" uid="uid://bt7jm54t4jx76" path="res://assets/ships/Executioner/glTF/Executioner.gltf" id="3_yg5nr"]
+[ext_resource type="Texture2D" uid="uid://cwwdkmhu2mn0y" path="res://assets/icons/crosshair-055.png" id="4_cb86m"]
+[ext_resource type="Script" uid="uid://bquy88c43oh6n" path="res://enemy_state_machine.gd" id="4_uss1r"]
+[ext_resource type="Script" uid="uid://03ieenmju4d" path="res://wander_state.gd" id="5_nknvd"]
+[ext_resource type="Script" uid="uid://cc6npn1gptam6" path="res://chase_state.gd" id="6_2ttae"]
+[ext_resource type="Script" uid="uid://dce48tfmy4dsn" path="res://attack_state.gd" id="7_gksq3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sl1jc"]
+radius = 6.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7k104"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_7k104"]
+material = SubResource("StandardMaterial3D_7k104")
+radius = 0.15
+height = 3.0
+radial_segments = 8
+rings = 4
+
+[node name="Enemy" type="CharacterBody3D" unique_id=690337254]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_yg5nr")
+max_health = 60
+max_speed = 20.0
+max_acceleration = 40.0
+chase_range = 120.0
+attack_range = 75.0
+laser_scene = ExtResource("2_yg5nr")
+fire_interval = 1.6
+projectile_speed = 70.0
+aim_error = 2.0
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=1432644943]
+
+[node name="Executioner" parent="ModelPivot" unique_id=1152716155 instance=ExtResource("3_yg5nr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1580710352]
+shape = SubResource("SphereShape3D_sl1jc")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1549948318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="MuzzleFlash" type="CPUParticles3D" parent="Muzzle" unique_id=9194350]
+emitting = false
+lifetime = 0.12
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_7k104")
+direction = Vector3(1, 0, 0.1)
+spread = 40.0
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
+
+[node name="Icon" type="Sprite3D" parent="." unique_id=383312009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+modulate = Color(1, 0.6901961, 0.1254902, 1)
+pixel_size = 0.0005
+billboard = 1
+no_depth_test = true
+fixed_size = true
+texture = ExtResource("4_cb86m")
+
+[node name="StateMachine" type="Node" parent="." unique_id=23723641]
+script = ExtResource("4_uss1r")
+metadata/_custom_type_script = "uid://bquy88c43oh6n"
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=51485581]
+script = ExtResource("5_nknvd")
+metadata/_custom_type_script = "uid://03ieenmju4d"
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=47846526]
+script = ExtResource("6_2ttae")
+metadata/_custom_type_script = "uid://cc6npn1gptam6"
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=324243785]
+script = ExtResource("7_gksq3")
+min_distance = 40.0
+metadata/_custom_type_script = "uid://dce48tfmy4dsn"

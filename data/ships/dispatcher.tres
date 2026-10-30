@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://c8osd7cab4wyy"]
+
+[ext_resource type="Script" uid="uid://b2qkqjigy6iss" path="res://ship_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" uid="uid://dp6p2pynq50kh" path="res://assets/ships/Dispatcher/glTF/Dispatcher.gltf" id="2_model"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Dispatcher (interceptor)"
+model_scene = ExtResource("2_model")
+max_speed = 55.0
+acceleration = 35.0
+max_health = 70
+metadata/_custom_type_script = "uid://b2qkqjigy6iss"

@@ -2,7 +2,6 @@ class_name AttackState
 extends EnemyState
 ## Attack: stay near the player, face it and shoot lasers.
 ## Uses the GDQuest Steering AI Framework (MIT licence): Pursue and Flee.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 @export var min_distance: float = 18.0  # back off when closer than this
 @export var fire_cone: float = 0.98  # dot product: 1.0 is dead ahead, 0.95 is about 18 degrees

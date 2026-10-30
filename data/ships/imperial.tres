@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://dtudaglj66au0"]
+
+[ext_resource type="Script" uid="uid://b2qkqjigy6iss" path="res://ship_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" uid="uid://d2gymbln6upq" path="res://assets/ships/Imperial/glTF/Imperial.gltf" id="2_model"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Imperial (heavy)"
+model_scene = ExtResource("2_model")
+max_speed = 32.0
+acceleration = 12.0
+max_health = 150
+metadata/_custom_type_script = "uid://b2qkqjigy6iss"

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cy27jf86hjo6p"]
+
+[ext_resource type="Script" uid="uid://bjb27e5pk8utg" path="res://level.gd" id="1_h3twc"]
+[ext_resource type="PackedScene" uid="uid://db8qhfd6kvs4n" path="res://player_ship.tscn" id="2_riagl"]
+[ext_resource type="PackedScene" uid="uid://bgh82g22eql6g" path="res://obstacle.tscn" id="3_0jaam"]
+[ext_resource type="PackedScene" uid="uid://c1ygo8aa36jag" path="res://hud.tscn" id="4_kowef"]
+[ext_resource type="PackedScene" uid="uid://dor0cp10fbcl4" path="res://target.tscn" id="5_rri4r"]
+[ext_resource type="PackedScene" uid="uid://c1axq013ak0v1" path="res://src/flight_navigation_3d.tscn" id="6_7wnau"]
+[ext_resource type="Resource" uid="uid://b6udgwsjx1rdj" path="res://main_FlightNavigation3D.res" id="7_ocv2m"]
+[ext_resource type="Script" uid="uid://dmajisj6wqgj6" path="res://src/greedy_a_star.gd" id="8_trmr0"]
+[ext_resource type="PackedScene" uid="uid://2n2s5bkng6wh" path="res://src/svo_voxelizer.tscn" id="9_by63t"]
+[ext_resource type="PackedScene" uid="uid://bqtimqr7uxi0x" path="res://enemy.tscn" id="10_0p01f"]
+[ext_resource type="PackedScene" uid="uid://dunp7mumey3vj" path="res://enemy_gunship.tscn" id="11_vowf5"]
+[ext_resource type="PackedScene" path="res://goal_zone.tscn" id="12_riagl"]
+
+[sub_resource type="Resource" id="Resource_272bh"]
+script = ExtResource("8_trmr0")
+metadata/_custom_type_script = "uid://dmajisj6wqgj6"
+
+[node name="Main" type="Node3D" unique_id=509893554]
+script = ExtResource("1_h3twc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1532866583]
+transform = Transform3D(0.9999929, 0, -0.0037766462, 0, 1, 0, 0.0037766462, 0, 0.9999929, 0, 0, 0)
+
+[node name="Ship" parent="." unique_id=1542929570 instance=ExtResource("2_riagl")]
+
+[node name="Obstacle" parent="." unique_id=1552525552 instance=ExtResource("3_0jaam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+
+[node name="Obstacle2" parent="." unique_id=1143468862 instance=ExtResource("3_0jaam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -120)
+
+[node name="Obstacle3" parent="." unique_id=406973617 instance=ExtResource("3_0jaam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, -180)
+
+[node name="Hud" parent="." unique_id=2080821049 instance=ExtResource("4_kowef")]
+
+[node name="Target" parent="." unique_id=1656636686 instance=ExtResource("5_rri4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+
+[node name="FlightNavigation3D" parent="." unique_id=543588136 instance=ExtResource("6_7wnau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+size = Vector3(300, 300, 300)
+sparse_voxel_octree = ExtResource("7_ocv2m")
+pathfinder = SubResource("Resource_272bh")
+
+[node name="SvoVoxelizer" parent="FlightNavigation3D" unique_id=1332826674 instance=ExtResource("9_by63t")]
+layer_count = 5
+
+[node name="Enemy" parent="." unique_id=690337254 instance=ExtResource("10_0p01f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -40)
+max_health = 100
+max_acceleration = 20.0
+
+[node name="Enemy2" parent="." unique_id=780925104 instance=ExtResource("10_0p01f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -70)
+max_health = 50
+
+[node name="Enemy3" parent="." unique_id=34939776 instance=ExtResource("11_vowf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -90)
+
+[node name="GoalZone" parent="." unique_id=1567338308 instance=ExtResource("12_riagl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[editable path="FlightNavigation3D"]

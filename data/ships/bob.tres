@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://j2ittdueo71f"]
+
+[ext_resource type="Script" uid="uid://b2qkqjigy6iss" path="res://ship_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" uid="uid://8o72sxpylfcd" path="res://assets/ships/Bob/glTF/Bob.gltf" id="2_model"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Bob (balanced)"
+model_scene = ExtResource("2_model")
+max_speed = 40.0
+acceleration = 20.0
+max_health = 100
+metadata/_custom_type_script = "uid://b2qkqjigy6iss"
