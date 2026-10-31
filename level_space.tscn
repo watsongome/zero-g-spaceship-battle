@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bgh82g22eql6g" path="res://obstacle.tscn" id="3_0jaam"]
 [ext_resource type="PackedScene" uid="uid://c1ygo8aa36jag" path="res://hud.tscn" id="4_kowef"]
 [ext_resource type="PackedScene" uid="uid://c1axq013ak0v1" path="res://src/flight_navigation_3d.tscn" id="6_7wnau"]
-[ext_resource type="Resource" uid="uid://b6udgwsjx1rdj" path="res://main_FlightNavigation3D.res" id="7_ocv2m"]
+[ext_resource type="Resource" uid="uid://criea3e4hd8tb" path="res://level_space_FlightNavigation3D.res" id="6_riagl"]
 [ext_resource type="Script" uid="uid://dmajisj6wqgj6" path="res://src/greedy_a_star.gd" id="8_trmr0"]
 [ext_resource type="PackedScene" uid="uid://2n2s5bkng6wh" path="res://src/svo_voxelizer.tscn" id="9_by63t"]
 [ext_resource type="PackedScene" uid="uid://bqtimqr7uxi0x" path="res://enemy.tscn" id="10_0p01f"]
@@ -39,7 +39,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, -180)
 [node name="FlightNavigation3D" parent="." unique_id=543588136 instance=ExtResource("6_7wnau")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 size = Vector3(300, 300, 300)
-sparse_voxel_octree = ExtResource("7_ocv2m")
+sparse_voxel_octree = ExtResource("6_riagl")
 pathfinder = SubResource("Resource_272bh")
 
 [node name="SvoVoxelizer" parent="FlightNavigation3D" unique_id=1332826674 instance=ExtResource("9_by63t")]
