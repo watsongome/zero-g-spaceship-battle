@@ -74,6 +74,7 @@ func apply_stats(stats: ShipStats) -> void:
 		child.queue_free()
 	var model := stats.model_scene.instantiate() as Node3D
 	model.rotation_degrees.y = stats.model_rotation_y
+	model.scale = Vector3.ONE * stats.model_scale
 	_model_pivot.add_child(model)
 	
 

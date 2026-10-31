@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Zero-G_Spaceship_Battle"
-run/main_scene="uid://cy27jf86hjo6p"
+run/main_scene="res://main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -31,8 +31,7 @@ func _on_transition_requested(state_name: StringName) -> void:
 	var next_state := get_node_or_null(NodePath(String(state_name))) as EnemyState
 	if next_state == null or next_state == current_state:
 		return
-	# TEMPORARY debug output.
-	print("%s: %s -> %s" % [current_state.enemy.name, current_state.name, state_name])
+	
 	current_state.exit()
 	current_state = next_state
 	current_state.enter()

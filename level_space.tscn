@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://db8qhfd6kvs4n" path="res://player_ship.tscn" id="2_riagl"]
 [ext_resource type="PackedScene" uid="uid://bgh82g22eql6g" path="res://obstacle.tscn" id="3_0jaam"]
 [ext_resource type="PackedScene" uid="uid://c1ygo8aa36jag" path="res://hud.tscn" id="4_kowef"]
-[ext_resource type="PackedScene" uid="uid://dor0cp10fbcl4" path="res://target.tscn" id="5_rri4r"]
 [ext_resource type="PackedScene" uid="uid://c1axq013ak0v1" path="res://src/flight_navigation_3d.tscn" id="6_7wnau"]
 [ext_resource type="Resource" uid="uid://b6udgwsjx1rdj" path="res://main_FlightNavigation3D.res" id="7_ocv2m"]
 [ext_resource type="Script" uid="uid://dmajisj6wqgj6" path="res://src/greedy_a_star.gd" id="8_trmr0"]
@@ -12,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bqtimqr7uxi0x" path="res://enemy.tscn" id="10_0p01f"]
 [ext_resource type="PackedScene" uid="uid://dunp7mumey3vj" path="res://enemy_gunship.tscn" id="11_vowf5"]
 [ext_resource type="PackedScene" path="res://goal_zone.tscn" id="12_riagl"]
+[ext_resource type="PackedScene" path="res://end_screen.tscn" id="13_0jaam"]
 
 [sub_resource type="Resource" id="Resource_272bh"]
 script = ExtResource("8_trmr0")
@@ -25,19 +25,16 @@ transform = Transform3D(0.9999929, 0, -0.0037766462, 0, 1, 0, 0.0037766462, 0, 0
 
 [node name="Ship" parent="." unique_id=1542929570 instance=ExtResource("2_riagl")]
 
-[node name="Obstacle" parent="." unique_id=1552525552 instance=ExtResource("3_0jaam")]
+[node name="Obstacle" parent="." unique_id=2050002846 instance=ExtResource("3_0jaam")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
 
-[node name="Obstacle2" parent="." unique_id=1143468862 instance=ExtResource("3_0jaam")]
+[node name="Obstacle2" parent="." unique_id=587496986 instance=ExtResource("3_0jaam")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -120)
 
-[node name="Obstacle3" parent="." unique_id=406973617 instance=ExtResource("3_0jaam")]
+[node name="Obstacle3" parent="." unique_id=1299743391 instance=ExtResource("3_0jaam")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, -180)
 
 [node name="Hud" parent="." unique_id=2080821049 instance=ExtResource("4_kowef")]
-
-[node name="Target" parent="." unique_id=1656636686 instance=ExtResource("5_rri4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 
 [node name="FlightNavigation3D" parent="." unique_id=543588136 instance=ExtResource("6_7wnau")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
@@ -62,5 +59,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -90)
 
 [node name="GoalZone" parent="." unique_id=1567338308 instance=ExtResource("12_riagl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[node name="EndScreen" parent="." unique_id=1092528105 instance=ExtResource("13_0jaam")]
 
 [editable path="FlightNavigation3D"]

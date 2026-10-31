@@ -13,6 +13,7 @@ var _running: bool = true
 @onready var _hud: Hud = $Hud
 @onready var _nav: FlightNavigation3D = $FlightNavigation3D
 @onready var _goal: Area3D = $GoalZone
+@onready var _end_screen: EndScreen = $EndScreen
 
 
 func _ready() -> void:
