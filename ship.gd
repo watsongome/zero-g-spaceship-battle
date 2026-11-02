@@ -18,8 +18,15 @@ signal died
 @export var max_health: int = 100
 @export var free_flight: bool = false  # true: turn around the ship's own axes (space levels)
 
-var health: int = 0
+const ENGINE_SOUND_PATH := "res://assets/audio/sfx/spaceEngineSmall_000.ogg"
+const ENGINE_VOLUME_DB := -10.0
+const ENGINE_PITCH_MIN := 0.8
+const ENGINE_PITCH_MAX := 1.5
+const TRAIL_COLOR := Color(0.45, 0.85, 1.0, 0.7)
+const TRAIL_OFFSET := Vector3(0, 0, 3.5)  # behind the ship (+Z is the back)
 
+var health: int = 0
+var _engine_sound: AudioStreamPlayer
 var _current_speed: float = 0.0
 var _fire_cooldown: float = 0.0
 var _invulnerable_timer: float = 0.0
@@ -41,6 +48,17 @@ func _ready() -> void:
 	add_to_group("player")
 	_yaw = rotation.y
 	_pitch = rotation.x
+	var trail := RibbonTrail.new()
+	trail.offset = TRAIL_OFFSET
+	trail.width = 0.7
+	trail.lifetime = 0.25
+	trail.color = TRAIL_COLOR
+	add_child(trail)
+	
+	_engine_sound = AudioStreamPlayer.new()
+	_engine_sound.volume_db = ENGINE_VOLUME_DB
+	add_child(_engine_sound)
+	_set_engine_stream(load(ENGINE_SOUND_PATH) as AudioStream)
 
 
 func _physics_process(delta: float) -> void:
@@ -59,6 +77,7 @@ func _physics_process(delta: float) -> void:
 
 	# Ease towards top speed, then move along the nose (-Z is forward).
 	_current_speed = move_toward(_current_speed, max_speed, acceleration * delta)
+	_engine_sound.pitch_scale = lerpf(ENGINE_PITCH_MIN, ENGINE_PITCH_MAX, clampf(_current_speed / max_speed, 0.0, 1.0))
 	velocity = -global_transform.basis.z * _current_speed
 	move_and_slide()
 
@@ -89,6 +108,8 @@ func apply_stats(stats: ShipStats) -> void:
 	model.scale = Vector3.ONE * stats.model_scale
 	_model_pivot.add_child(model)
 	
+	if stats.engine_sound != null:
+		_set_engine_stream(stats.engine_sound)
 
 func take_damage(amount: int) -> void:
 	if health <= 0:
@@ -124,3 +145,10 @@ func _check_crash() -> void:
 func _read_steering() -> Vector2:
 	# The touch joystick presses these same actions, so keyboard and touch both work.
 	return Input.get_vector("steer_left", "steer_right", "steer_up", "steer_down")
+
+
+func _set_engine_stream(stream: AudioStream) -> void:
+	if stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	_engine_sound.stream = stream
+	_engine_sound.play()

@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b2qkqjigy6iss" path="res://ship_stats.gd" id="1_stats"]
 [ext_resource type="PackedScene" uid="uid://dp6p2pynq50kh" path="res://assets/ships/Dispatcher/glTF/Dispatcher.gltf" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://c38kc0ryln110" path="res://assets/audio/sfx/spaceEngineSmall_001.ogg" id="3_engine"]
 
 [resource]
 script = ExtResource("1_stats")
 display_name = "Dispatcher (interceptor)"
 model_scene = ExtResource("2_model")
+engine_sound = ExtResource("3_engine")
 max_speed = 55.0
 acceleration = 35.0
-max_health = 70
 metadata/_custom_type_script = "uid://b2qkqjigy6iss"

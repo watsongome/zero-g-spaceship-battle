@@ -5,7 +5,8 @@ extends Control
 const SPEED_BAR_MAX := 60.0
 const ACCELERATION_BAR_MAX := 40.0
 const HEALTH_BAR_MAX := 150.0
-const FONT_SIZE := 24
+const PREVIEW_SIZE := Vector2i(300, 170)
+const FONT_SIZE := 20
 
 var _ship_buttons: Array[Button] = []
 var _level_buttons: Array[Button] = []
@@ -42,7 +43,7 @@ func _build_ship_cards() -> void:
 		var ship := GameState.ships[i]
 		var card := VBoxContainer.new()
 		card.custom_minimum_size = Vector2(300, 0)
-		card.add_theme_constant_override("separation", 8)
+		card.add_theme_constant_override("separation", 4)
 		_ship_row.add_child(card)
 
 		var name_label := Label.new()
@@ -50,17 +51,55 @@ func _build_ship_cards() -> void:
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.add_theme_font_size_override("font_size", FONT_SIZE + 6)
 		card.add_child(name_label)
+		card.add_child(_make_ship_preview(ship))
 
 		_add_stat(card, "Max speed", ship.max_speed, SPEED_BAR_MAX)
 		_add_stat(card, "Acceleration", ship.acceleration, ACCELERATION_BAR_MAX)
 		_add_stat(card, "Health", ship.max_health, HEALTH_BAR_MAX)
 
 		var select_button := Button.new()
-		select_button.custom_minimum_size = Vector2(0, 70)
+		select_button.custom_minimum_size = Vector2(0, 56)
 		select_button.add_theme_font_size_override("font_size", FONT_SIZE + 4)
 		select_button.pressed.connect(_on_ship_selected.bind(i))
 		card.add_child(select_button)
 		_ship_buttons.append(select_button)
+
+
+func _make_ship_preview(ship: ShipStats) -> SubViewportContainer:
+	var container := SubViewportContainer.new()
+	container.custom_minimum_size = Vector2(PREVIEW_SIZE)
+	container.stretch = true
+	var viewport := SubViewport.new()
+	viewport.own_world_3d = true  # its own little 3D world, separate from the menu
+	viewport.transparent_bg = true
+	viewport.size = PREVIEW_SIZE
+	container.add_child(viewport)
+
+	var environment := Environment.new()
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.75, 0.8, 0.95)
+	environment.ambient_light_energy = 0.8
+	var world_environment := WorldEnvironment.new()
+	world_environment.environment = environment
+	viewport.add_child(world_environment)
+
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-40.0, 30.0, 0.0)
+	viewport.add_child(light)
+
+	var camera := Camera3D.new()
+	camera.fov = 50.0
+	camera.position = Vector3(0.0, 4.5, 14.0)
+	camera.rotation_degrees = Vector3(-18.0, 0.0, 0.0)
+	viewport.add_child(camera)
+
+	var pivot := Node3D.new()
+	viewport.add_child(pivot)
+	var model := ship.model_scene.instantiate() as Node3D
+	model.scale = Vector3.ONE * ship.model_scale
+	pivot.add_child(model)
+	create_tween().set_loops().tween_property(pivot, "rotation:y", TAU, 8.0).from(0.0)
+	return container
 
 
 func _add_stat(parent: Control, stat_name: String, value: float, bar_max: float) -> void:
@@ -72,7 +111,7 @@ func _add_stat(parent: Control, stat_name: String, value: float, bar_max: float)
 	bar.max_value = bar_max
 	bar.value = value
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 18)
+	bar.custom_minimum_size = Vector2(0, 14)
 	parent.add_child(bar)
 
 

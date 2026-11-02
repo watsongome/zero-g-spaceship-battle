@@ -20,6 +20,10 @@ signal died(enemy: Enemy)
 @export var fire_interval: float = 0.8
 @export var projectile_speed: float = 90.0  # must match the enemy laser's speed
 @export var aim_error: float = 3.0  # random miss distance in metres
+@export var trail_offset: Vector3 = Vector3(0, 0, 4)  # behind the ship (+Z is the back)
+
+const EXPLOSION_SCENE := preload("res://explosion.tscn")
+const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
 
 var health: int = 0
 var agent := GSAISteeringAgent.new()
@@ -39,6 +43,7 @@ func _ready() -> void:
 	agent.linear_acceleration_max = max_acceleration
 	home.position = global_position
 	_state_machine.setup(self)
+	_add_trail()
 
 
 func _physics_process(delta: float) -> void:
@@ -54,8 +59,8 @@ func take_damage(amount: int) -> void:
 	health -= amount
 	if health <= 0:
 		died.emit(self)
+		_explode()
 		queue_free()
-
 
 func get_player() -> Ship:
 	return get_tree().get_first_node_in_group("player") as Ship
@@ -107,3 +112,20 @@ func try_fire_at(target: Node3D, target_velocity: Vector3) -> void:
 	get_tree().current_scene.add_child(laser)
 	laser.global_position = _muzzle.global_position
 	laser.look_at(aim_point)
+
+
+func _explode() -> void:
+	var explosion := EXPLOSION_SCENE.instantiate() as Node3D
+	explosion.position = global_position
+	# Deferred: this runs inside a physics callback (a laser hit), where adding
+	# nodes directly to the tree is not always allowed.
+	get_tree().current_scene.add_child.call_deferred(explosion)
+
+
+func _add_trail() -> void:
+	var trail := RibbonTrail.new()
+	trail.offset = trail_offset
+	trail.width = 0.6
+	trail.lifetime = 0.35
+	trail.color = TRAIL_COLOR
+	add_child(trail)

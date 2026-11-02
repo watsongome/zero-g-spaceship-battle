@@ -67,6 +67,7 @@ func _on_ship_died() -> void:
 
 
 func _finish(title: String, info: String, replay_text: String, menu_text: String) -> void:
+	AudioManager.duck_music()
 	_hud.set_goal(null)
 	_running = false
 	_end_screen.show_result(title, info, replay_text, menu_text)

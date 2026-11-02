@@ -19,7 +19,6 @@ metadata/_custom_type_script = "uid://dmajisj6wqgj6"
 
 [node name="Main" type="Node3D" unique_id=509893554]
 script = ExtResource("1_h3twc")
-kills_required = null
 free_flight = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1532866583]
