@@ -10,6 +10,7 @@ signal died
 @export var turn_rate: float = 1.8  # radians per second at full stick
 @export var bank_angle: float = 0.6  # radians of visual roll at full stick
 @export var bank_smoothing: float = 6.0
+@export var max_pitch: float = 1.2  # radians (about 70 degrees); stops the ship flipping over
 @export var laser_scene: PackedScene
 @export var fire_interval: float = 0.10
 @export var crash_damage: int = 15
@@ -22,6 +23,8 @@ var _current_speed: float = 0.0
 var _fire_cooldown: float = 0.0
 var _invulnerable_timer: float = 0.0
 var _was_touching: bool = false
+var _yaw: float = 0.0
+var _pitch: float = 0.0
 
 @onready var _model_pivot: Node3D = $ModelPivot
 @onready var _muzzle: Marker3D = $Muzzle
@@ -35,14 +38,17 @@ func _ready() -> void:
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	health = max_health
 	add_to_group("player")
+	_yaw = rotation.y
+	_pitch = rotation.x
 
 
 func _physics_process(delta: float) -> void:
 	var steer := _read_steering()
 
-	# Rotate around the ship's own axes, not the world's.
-	rotate_object_local(Vector3.UP, -steer.x * turn_rate * delta)
-	rotate_object_local(Vector3.RIGHT, -steer.y * turn_rate * delta)
+	# Yaw turns around the world's up axis, so the horizon always stays level.
+	_yaw = wrapf(_yaw - steer.x * turn_rate * delta, -PI, PI)
+	_pitch = clampf(_pitch - steer.y * turn_rate * delta, -max_pitch, max_pitch)
+	rotation = Vector3(_pitch, _yaw, 0.0)
 	transform.basis = transform.basis.orthonormalized()
 
 	# Ease towards top speed, then move along the nose (-Z is forward).

@@ -26,5 +26,7 @@ func _physics_process(delta: float) -> void:
 	)
 	global_position = global_position.lerp(target_position, position_smoothing * delta)
 
-	var blended := global_transform.basis.slerp(ship_basis, rotation_smoothing * delta)
-	global_transform.basis = blended.orthonormalized()
+	var current := global_transform.basis.orthonormalized()
+	var target := ship_basis.orthonormalized()
+	var weight := minf(rotation_smoothing * delta, 1.0)
+	global_transform.basis = current.slerp(target, weight).orthonormalized()
