@@ -16,6 +16,7 @@ signal died
 @export var crash_damage: int = 15
 @export var invulnerable_time: float = 0.75
 @export var max_health: int = 100
+@export var free_flight: bool = false  # true: turn around the ship's own axes (space levels)
 
 var health: int = 0
 
@@ -45,10 +46,15 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var steer := _read_steering()
 
-	# Yaw turns around the world's up axis, so the horizon always stays level.
-	_yaw = wrapf(_yaw - steer.x * turn_rate * delta, -PI, PI)
-	_pitch = clampf(_pitch - steer.y * turn_rate * delta, -max_pitch, max_pitch)
-	rotation = Vector3(_pitch, _yaw, 0.0)
+	if free_flight:
+		# Turn around the ship's own axes, so it can loop and roll freely in space.
+		rotate_object_local(Vector3.UP, -steer.x * turn_rate * delta)
+		rotate_object_local(Vector3.RIGHT, -steer.y * turn_rate * delta)
+	else:
+		# Yaw turns around the world's up axis, so the horizon always stays level.
+		_yaw = wrapf(_yaw - steer.x * turn_rate * delta, -PI, PI)
+		_pitch = clampf(_pitch - steer.y * turn_rate * delta, -max_pitch, max_pitch)
+		rotation = Vector3(_pitch, _yaw, 0.0)
 	transform.basis = transform.basis.orthonormalized()
 
 	# Ease towards top speed, then move along the nose (-Z is forward).

@@ -29,6 +29,7 @@ func _ready() -> void:
 	_build_level_buttons()
 	_refresh()
 	_show_panel(_main_panel)
+	AudioManager.play_music(AudioManager.MENU_MUSIC)
 
 
 func _show_panel(panel: Control) -> void:

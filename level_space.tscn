@@ -19,6 +19,8 @@ metadata/_custom_type_script = "uid://dmajisj6wqgj6"
 
 [node name="Main" type="Node3D" unique_id=509893554]
 script = ExtResource("1_h3twc")
+kills_required = null
+free_flight = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1532866583]
 transform = Transform3D(0.9999929, 0, -0.0037766462, 0, 1, 0, 0.0037766462, 0, 0.9999929, 0, 0, 0)
@@ -47,15 +49,17 @@ layer_count = 5
 
 [node name="Enemy" parent="." unique_id=690337254 instance=ExtResource("10_0p01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -40)
-max_health = 100
+max_health = 50
 max_acceleration = 20.0
 
 [node name="Enemy2" parent="." unique_id=780925104 instance=ExtResource("10_0p01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -70)
 max_health = 50
+max_acceleration = 20.0
 
 [node name="Enemy3" parent="." unique_id=34939776 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -90)
+max_acceleration = 25.0
 
 [node name="GoalZone" parent="." unique_id=1567338308 instance=ExtResource("12_riagl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
