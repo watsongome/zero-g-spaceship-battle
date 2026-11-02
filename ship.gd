@@ -24,6 +24,7 @@ const ENGINE_PITCH_MIN := 0.8
 const ENGINE_PITCH_MAX := 1.5
 const TRAIL_COLOR := Color(0.45, 0.85, 1.0, 0.7)
 const TRAIL_OFFSET := Vector3(0, 0, 3.5)  # behind the ship (+Z is the back)
+const EXPLOSION_SCENE := preload("res://explosion.tscn")
 
 var health: int = 0
 var _engine_sound: AudioStreamPlayer
@@ -117,7 +118,19 @@ func take_damage(amount: int) -> void:
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	if health == 0:
+		_destroy()
 		died.emit()
+
+
+func _destroy() -> void:
+	var explosion := EXPLOSION_SCENE.instantiate() as Node3D
+	explosion.position = global_position
+	explosion.scale = Vector3.ONE * 2.5  # bigger than an enemy's explosion
+	# Deferred: death can be triggered from inside a physics callback (a laser hit).
+	get_tree().current_scene.add_child.call_deferred(explosion)
+	_model_pivot.visible = false
+	_engine_sound.stop()
+	set_physics_process(false)  # no more flying, steering or shooting
 
 
 func _fire() -> void:

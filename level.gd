@@ -6,6 +6,8 @@ extends Node3D
 @export var kills_required: int = 3
 @export var free_flight: bool = false
 
+const DEATH_DELAY := 1.4  # seconds between the ship exploding and the Game Over screen
+
 var _kills: int = 0
 var _elapsed: float = 0.0
 var _running: bool = true
@@ -61,7 +63,9 @@ func _on_goal_body_entered(body: Node3D) -> void:
 func _on_ship_died() -> void:
 	if not _running:
 		return
+	_running = false  # the clock stops now, and a late goal hit can no longer win
 	var info := "Kills %d / %d" % [_kills, kills_required]
+	await get_tree().create_timer(DEATH_DELAY).timeout
 	AudioManager.play_sfx(AudioManager.LOSE_SFX)
 	_finish("GAME OVER", info, "Continue", "Quit")
 
