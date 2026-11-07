@@ -26,6 +26,7 @@ rings = 4
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_7k104")
+max_health = 50
 max_speed = 30.0
 laser_scene = ExtResource("2_3yqyl")
 aim_error = 2.0

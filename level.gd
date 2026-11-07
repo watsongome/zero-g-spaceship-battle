@@ -77,11 +77,6 @@ func _finish(title: String, info: String, replay_text: String, menu_text: String
 	_end_screen.show_result(title, info, replay_text, menu_text)
 
 
-func _end_level(text: String) -> void:
-	_running = false
-	_hud.show_message(text)
-
-
 func _set_goal_active(active: bool) -> void:
 	_goal.visible = active
 	# Deferred: enemy deaths are reported from inside a physics callback, where

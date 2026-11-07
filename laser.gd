@@ -10,7 +10,7 @@ const GLOW_ALPHA := 0.4
 static var _glow_meshes: Dictionary = {}  # core colour -> shared glow mesh
 
 @export var speed: float = 150.0
-@export var damage: int = 10
+@export var damage: int = 5
 @export var lifetime: float = 2.0
 
 

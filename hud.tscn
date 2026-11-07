@@ -14,7 +14,6 @@ script = ExtResource("1_rftc2")
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=143238881]
 offset_right = 150.0
 offset_bottom = 15.0
-show_percentage = false
 
 [node name="TouchJoystick" type="Control" parent="." unique_id=1888480713]
 layout_mode = 3

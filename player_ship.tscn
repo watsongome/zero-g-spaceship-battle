@@ -26,6 +26,7 @@ collision_mask = 5
 script = ExtResource("1_q2qul")
 max_speed = 45.0
 laser_scene = ExtResource("2_m3v2r")
+crash_damage = 5
 
 [node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1251786989]
 stream = ExtResource("3_gk68h")

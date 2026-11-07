@@ -13,7 +13,7 @@ signal died
 @export var max_pitch: float = 1.2  # radians (about 70 degrees); stops the ship flipping over
 @export var laser_scene: PackedScene
 @export var fire_interval: float = 0.10
-@export var crash_damage: int = 15
+@export var crash_damage: int = 10
 @export var invulnerable_time: float = 0.75
 @export var max_health: int = 100
 @export var free_flight: bool = false  # true: turn around the ship's own axes (space levels)

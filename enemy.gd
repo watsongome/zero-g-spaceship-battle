@@ -7,7 +7,7 @@ extends CharacterBody3D
 
 signal died(enemy: Enemy)
 
-@export var max_health: int = 30
+@export var max_health: int = 100
 @export var max_speed: float = 45.0
 @export var max_acceleration: float = 60.0
 @export var wander_speed_factor: float = 0.5  # fraction of top speed used while wandering

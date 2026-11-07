@@ -35,6 +35,9 @@ func physics_update(delta: float) -> void:
 		transition_requested.emit(&"Wander")
 		return
 	var distance := enemy.global_position.distance_to(player.global_position)
+	if distance > enemy.lose_range:
+		transition_requested.emit(&"Wander")
+		return
 	if distance <= enemy.attack_range:
 		transition_requested.emit(&"Attack")
 		return
