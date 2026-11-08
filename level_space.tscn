@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" path="res://goal_zone.tscn" id="12_riagl"]
 [ext_resource type="PackedScene" path="res://end_screen.tscn" id="13_0jaam"]
 [ext_resource type="Script" uid="uid://n726cxc6iwdw" path="res://obstacle_scatter.gd" id="13_kowef"]
-[ext_resource type="PackedScene" path="res://space_backdrop.tscn" id="20_0p01f"]
+[ext_resource type="PackedScene" uid="uid://b7vbj44qwqfjo" path="res://space_backdrop.tscn" id="20_0p01f"]
 
 [sub_resource type="Shader" id="Shader_space"]
 code = "shader_type sky;

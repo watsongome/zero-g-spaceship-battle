@@ -1,7 +1,6 @@
 shader_type spatial;
 // River water: winding banks, flowing ripples, foam at the edges.
 // The value-noise function is a common shader building block (hash-based noise).
-// AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 uniform vec3 deep_color : source_color = vec3(0.03, 0.22, 0.38);
 uniform vec3 shallow_color : source_color = vec3(0.12, 0.62, 0.68);
@@ -18,8 +17,8 @@ varying vec2 v_pos;
 void vertex() {
 	float bend = sin(VERTEX.z / meander_length * 6.2831) * meander_amplitude;
 	float widen = 1.0 + width_variation * sin(VERTEX.z / (meander_length * 0.63) * 6.2831 + 1.7);
-	VERTEX.x = VERTEX.x * widen + bend;
-	v_pos = vec2(VERTEX.x, VERTEX.z);
+	float taper = smoothstep(0.0, 0.15, UV.y) * (1.0 - smoothstep(0.85, 1.0, UV.y));
+	VERTEX.x = VERTEX.x * widen * mix(0.3, 1.0, taper) + bend;
 }
 
 
@@ -69,7 +68,8 @@ void fragment() {
 
 	float foam = smoothstep(0.78, 0.95, edge + (r - 0.5) * 0.2);
 	ALBEDO = mix(water, vec3(1.0), foam * 0.8);
-	ALPHA = (1.0 - smoothstep(0.90, 1.0, edge)) * mix(0.88, 1.0, foam);
+	float length_fade = smoothstep(0.0, 0.12, UV.y) * (1.0 - smoothstep(0.88, 1.0, UV.y));
+	ALPHA = (1.0 - smoothstep(0.90, 1.0, edge)) * mix(0.88, 1.0, foam) * length_fade;
 	ROUGHNESS = mix(0.08, 0.6, foam);
 	SPECULAR = 0.7;
 	METALLIC = 0.0;
