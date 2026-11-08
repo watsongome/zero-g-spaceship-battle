@@ -53,6 +53,7 @@ func physics_update(delta: float) -> void:
 		_refresh_path(player.global_position)
 
 	_chase.calculate_steering(_acceleration)
+	enemy.add_separation(_acceleration)
 	enemy.steer(_acceleration, delta)
 
 

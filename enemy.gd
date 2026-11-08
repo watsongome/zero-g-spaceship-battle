@@ -10,6 +10,7 @@ signal died(enemy: Enemy)
 const EXPLOSION_SCENE := preload("res://explosion.tscn")
 const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
 const FIRE_SOUND := preload("res://assets/audio/sfx/laserRetro_001.ogg")
+static var _all_agents: Array = []  # every living enemy's agent, for Separation
 
 @export var max_health: int = 100
 @export var max_speed: float = 45.0
@@ -21,6 +22,8 @@ const FIRE_SOUND := preload("res://assets/audio/sfx/laserRetro_001.ogg")
 @export var attack_range: float = 50.0  # start attacking when the player is this close
 @export var lose_range: float = 160.0  # give up the chase beyond this distance
 @export var evade_health_fraction: float = 0.3  # run away at or below this health
+@export var separation_radius: float = 30.0  # enemies closer than this push apart
+@export var separation_strength: float = 8000.0  # bigger = stronger push
 @export var laser_scene: PackedScene
 @export var fire_interval: float = 0.8
 @export var projectile_speed: float = 90.0  # must match the enemy laser's speed
@@ -34,6 +37,8 @@ var agent := GSAISteeringAgent.new()
 var home := GSAIAgentLocation.new()
 var _fire_cooldown: float = 0.0
 var _fire_sound: AudioStreamPlayer3D
+var _separation: GSAISeparation
+var _separation_accel := GSAITargetAcceleration.new()
 
 @onready var _state_machine: EnemyStateMachine = $StateMachine
 @onready var _muzzle: Marker3D = $Muzzle
@@ -46,6 +51,11 @@ func _ready() -> void:
 	agent.linear_speed_max = max_speed
 	agent.linear_acceleration_max = max_acceleration
 	home.position = global_position
+	agent.bounding_radius = 6.0  # matches the collision sphere
+	_all_agents.append(agent)
+	var proximity := GSAIRadiusProximity.new(agent, _all_agents, separation_radius)
+	_separation = GSAISeparation.new(agent, proximity)
+	_separation.decay_coefficient = separation_strength
 	_state_machine.setup(self)
 	_add_trail()
 	_add_fire_sound()
@@ -75,6 +85,16 @@ func get_player() -> Ship:
 
 func get_navigation() -> FlightNavigation3D:
 	return get_tree().get_first_node_in_group("flight_navigation") as FlightNavigation3D
+	
+	
+func _exit_tree() -> void:
+	_all_agents.erase(agent)  # a dead or removed enemy must stop pushing others
+
+
+## Adds a push away from nearby enemies, so groups spread out instead of stacking.
+func add_separation(acceleration: GSAITargetAcceleration) -> void:
+	_separation.calculate_steering(_separation_accel)
+	acceleration.linear += _separation_accel.linear	
 	
 	
 ## True when health is low enough that the enemy should run instead of fight.

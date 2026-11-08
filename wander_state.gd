@@ -24,6 +24,7 @@ func physics_update(delta: float) -> void:
 	var home_distance := enemy.global_position.distance_to(enemy.home.position)
 	_seek_home.is_enabled = home_distance > enemy.leash_radius
 	_roam.calculate_steering(_acceleration)
+	enemy.add_separation(_acceleration)
 	enemy.steer(_acceleration, delta, enemy.max_speed * enemy.wander_speed_factor)
 
 	var player := enemy.get_player()
