@@ -24,11 +24,11 @@ const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
 @export var projectile_speed: float = 90.0  # must match the enemy laser's speed
 @export var aim_error: float = 3.0  # random miss distance in metres
 @export var trail_offset: Vector3 = Vector3(0, 0, 4)  # behind the ship (+Z is the back)
+@export var skin: Texture2D
 
 var health: int = 0
 var agent := GSAISteeringAgent.new()
 var home := GSAIAgentLocation.new()
-
 var _fire_cooldown: float = 0.0
 
 @onready var _state_machine: EnemyStateMachine = $StateMachine
@@ -44,6 +44,7 @@ func _ready() -> void:
 	home.position = global_position
 	_state_machine.setup(self)
 	_add_trail()
+	ModelSkin.apply($ModelPivot, skin)
 
 
 func _physics_process(delta: float) -> void:

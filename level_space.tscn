@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://goal_zone.tscn" id="12_riagl"]
 [ext_resource type="PackedScene" path="res://end_screen.tscn" id="13_0jaam"]
 [ext_resource type="Script" uid="uid://n726cxc6iwdw" path="res://obstacle_scatter.gd" id="13_kowef"]
+[ext_resource type="PackedScene" path="res://space_backdrop.tscn" id="20_0p01f"]
 
 [sub_resource type="Shader" id="Shader_space"]
 code = "shader_type sky;
@@ -165,117 +166,89 @@ script = ExtResource("13_kowef")
 obstacle_scenes = Array[PackedScene]([ExtResource("3_0jaam"), ExtResource("4_by63t"), ExtResource("5_0p01f"), ExtResource("6_vowf5"), ExtResource("7_1rv1v"), ExtResource("8_hb1cv"), ExtResource("9_1v16s")])
 keep_clear_points = PackedVector3Array(180, 10, -160, -170, -40, -230, -150, 60, 60, -60, 10, 90)
 
-[node name="Obstacle" type="StaticBody3D" parent="Scatter" unique_id=331124675 instance=ExtResource("7_1rv1v")]
+[node name="Obstacle" parent="Scatter" unique_id=331124675 instance=ExtResource("7_1rv1v")]
 transform = Transform3D(-0.3497772, -0.7508701, -0.2613932, 0.46356413, 0.039406847, -0.7335065, 0.6459416, -0.43487647, 0.38486132, -149.8117, 30.843859, -172.59648)
-collision_mask = 0
 
-[node name="Obstacle2" type="StaticBody3D" parent="Scatter" unique_id=1860836965 instance=ExtResource("7_1rv1v")]
+[node name="Obstacle2" parent="Scatter" unique_id=1860836965 instance=ExtResource("7_1rv1v")]
 transform = Transform3D(-0.35119227, -1.1171405, 0.25465757, -0.26456058, -0.18009289, -1.1548868, 1.1148368, -0.3946556, -0.1938434, -80.11609, -75.02785, -186.82236)
-collision_mask = 0
 
-[node name="Obstacle3" type="StaticBody3D" parent="Scatter" unique_id=822648925 instance=ExtResource("7_1rv1v")]
+[node name="Obstacle3" parent="Scatter" unique_id=822648925 instance=ExtResource("7_1rv1v")]
 transform = Transform3D(0.07796261, -1.4941292, -0.07739829, 0.10195942, -0.07201719, 1.492953, -1.4926543, -0.08295893, 0.09793725, 49.83194, -98.15107, -172.4182)
-collision_mask = 0
 
-[node name="Obstacle4" type="StaticBody3D" parent="Scatter" unique_id=1304433498 instance=ExtResource("4_by63t")]
+[node name="Obstacle4" parent="Scatter" unique_id=1304433498 instance=ExtResource("4_by63t")]
 transform = Transform3D(0.69670594, 0.87783927, -0.0880744, -0.34956858, 0.17163344, -1.0545623, -0.8100373, 0.6809539, 0.37934038, -101.514084, -89.06464, 182.35492)
-collision_mask = 0
 
-[node name="Obstacle5" type="StaticBody3D" parent="Scatter" unique_id=583077726 instance=ExtResource("3_0jaam")]
+[node name="Obstacle5" parent="Scatter" unique_id=583077726 instance=ExtResource("3_0jaam")]
 transform = Transform3D(0.8473259, -0.019421244, -0.92356944, 0.53738844, -1.0090028, 0.5142431, -0.75137967, -0.7435423, -0.6737154, -35.456284, -95.888336, 24.145752)
-collision_mask = 0
 
-[node name="Obstacle6" type="StaticBody3D" parent="Scatter" unique_id=934230655 instance=ExtResource("8_hb1cv")]
+[node name="Obstacle6" parent="Scatter" unique_id=934230655 instance=ExtResource("8_hb1cv")]
 transform = Transform3D(0.60143095, -1.2792783, -0.55972403, -1.3812305, -0.6345192, -0.03392408, -0.20505187, 0.52191526, -1.4131956, -131.83627, -55.93958, 44.08252)
-collision_mask = 0
 
-[node name="Obstacle7" type="StaticBody3D" parent="Scatter" unique_id=1552851341 instance=ExtResource("9_1v16s")]
+[node name="Obstacle7" parent="Scatter" unique_id=1552851341 instance=ExtResource("9_1v16s")]
 transform = Transform3D(0.7938248, -0.2591697, 0.07045462, -0.011342877, 0.1872894, 0.8167525, -0.26833582, -0.77462524, 0.17390262, -57.74228, 41.528557, 58.827446)
-collision_mask = 0
 
-[node name="Obstacle8" type="StaticBody3D" parent="Scatter" unique_id=171308514 instance=ExtResource("5_0p01f")]
+[node name="Obstacle8" parent="Scatter" unique_id=171308514 instance=ExtResource("5_0p01f")]
 transform = Transform3D(1.0317844, 0.12549649, -0.014070026, -0.010811527, -0.027605936, -1.039061, -0.12581907, 1.0315111, -0.02609619, -33.97579, 16.788784, 96.21437)
-collision_mask = 0
 
-[node name="Obstacle9" type="StaticBody3D" parent="Scatter" unique_id=2082101514 instance=ExtResource("3_0jaam")]
+[node name="Obstacle9" parent="Scatter" unique_id=2082101514 instance=ExtResource("3_0jaam")]
 transform = Transform3D(0.48789048, -1.2626197, 0.014099104, -1.0927248, -0.41461426, 0.68300253, -0.6327404, -0.2575478, -1.1686546, 85.78802, 67.05379, 59.0569)
-collision_mask = 0
 
-[node name="Obstacle10" type="StaticBody3D" parent="Scatter" unique_id=106634182 instance=ExtResource("3_0jaam")]
+[node name="Obstacle10" parent="Scatter" unique_id=106634182 instance=ExtResource("3_0jaam")]
 transform = Transform3D(-0.7746148, -0.2686199, -0.7638462, -0.80966604, 0.24697183, 0.73422873, -0.0076568457, 1.0594783, -0.36481923, 51.795216, -72.61765, -64.48565)
-collision_mask = 0
 
-[node name="Obstacle11" type="StaticBody3D" parent="Scatter" unique_id=2111360599 instance=ExtResource("5_0p01f")]
+[node name="Obstacle11" parent="Scatter" unique_id=2111360599 instance=ExtResource("5_0p01f")]
 transform = Transform3D(0.4735938, 0.22396275, 1.0480052, -0.1919602, 1.1449769, -0.1579391, -1.0543367, -0.107861765, 0.49950543, 36.402447, -92.840065, -28.525772)
-collision_mask = 0
 
-[node name="Obstacle12" type="StaticBody3D" parent="Scatter" unique_id=1637148059 instance=ExtResource("9_1v16s")]
+[node name="Obstacle12" parent="Scatter" unique_id=1637148059 instance=ExtResource("9_1v16s")]
 transform = Transform3D(-0.15467189, 1.0683554, 0.9838997, -1.2392334, 0.41895315, -0.6497262, -0.757458, -0.903582, 0.86206865, 87.182434, -54.6159, 4.892395)
-collision_mask = 0
 
-[node name="Obstacle13" type="StaticBody3D" parent="Scatter" unique_id=1546173106 instance=ExtResource("9_1v16s")]
+[node name="Obstacle13" parent="Scatter" unique_id=1546173106 instance=ExtResource("9_1v16s")]
 transform = Transform3D(0.17061153, 0.8498403, 0.33110622, -0.34517434, -0.25163093, 0.8237139, 0.8442242, -0.27462977, 0.26987427, 122.5254, -31.15739, -38.45364)
-collision_mask = 0
 
-[node name="Obstacle14" type="StaticBody3D" parent="Scatter" unique_id=1206803579 instance=ExtResource("6_vowf5")]
+[node name="Obstacle14" parent="Scatter" unique_id=1206803579 instance=ExtResource("6_vowf5")]
 transform = Transform3D(-0.5806775, -0.6634408, 0.89440805, -1.1095717, 0.25890106, -0.5283246, 0.094711445, -1.0344672, -0.7058422, 136.11414, -58.848103, 68.69705)
-collision_mask = 0
 
-[node name="Obstacle15" type="StaticBody3D" parent="Scatter" unique_id=1505382146 instance=ExtResource("8_hb1cv")]
+[node name="Obstacle15" parent="Scatter" unique_id=1505382146 instance=ExtResource("8_hb1cv")]
 transform = Transform3D(0.42391393, -1.0817875, -0.7219348, -0.013393875, -0.76290786, 1.135319, -1.3004901, -0.34476733, -0.24701804, 88.95069, -48.578957, -62.855385)
-collision_mask = 0
 
-[node name="Obstacle16" type="StaticBody3D" parent="Scatter" unique_id=590547119 instance=ExtResource("5_0p01f")]
+[node name="Obstacle16" parent="Scatter" unique_id=590547119 instance=ExtResource("5_0p01f")]
 transform = Transform3D(-0.7775298, 0.55298066, -0.007660949, -0.5308468, -0.74255854, 0.27786222, 0.15507415, 0.23069051, 0.91276115, 45.772415, -82.43494, -133.75162)
-collision_mask = 0
 
-[node name="Obstacle17" type="StaticBody3D" parent="Scatter" unique_id=948030175 instance=ExtResource("3_0jaam")]
+[node name="Obstacle17" parent="Scatter" unique_id=948030175 instance=ExtResource("3_0jaam")]
 transform = Transform3D(1.3282306, 0.21945913, 0.16423737, -0.13772999, -0.16824804, 1.3386769, 0.2369951, -1.3277286, -0.14248876, 190.51941, -92.02582, -122.187515)
-collision_mask = 0
 
-[node name="Obstacle18" type="StaticBody3D" parent="Scatter" unique_id=741981428 instance=ExtResource("6_vowf5")]
+[node name="Obstacle18" parent="Scatter" unique_id=741981428 instance=ExtResource("6_vowf5")]
 transform = Transform3D(0.55126625, -1.2111015, -0.7660121, -0.40336776, 0.6564102, -1.3281024, 1.3750767, 0.6780816, -0.08249505, -4.042038, 92.39087, 94.7779)
-collision_mask = 0
 
-[node name="Obstacle19" type="StaticBody3D" parent="Scatter" unique_id=823933062 instance=ExtResource("7_1rv1v")]
+[node name="Obstacle19" parent="Scatter" unique_id=823933062 instance=ExtResource("7_1rv1v")]
 transform = Transform3D(1.0255754, 0.20818053, -0.032164652, -0.054091208, 0.10575499, -1.0402253, -0.2035874, 1.0206152, 0.11434776, -54.028996, 39.074944, -23.131424)
-collision_mask = 0
 
-[node name="Obstacle20" type="StaticBody3D" parent="Scatter" unique_id=1172858168 instance=ExtResource("6_vowf5")]
+[node name="Obstacle20" parent="Scatter" unique_id=1172858168 instance=ExtResource("6_vowf5")]
 transform = Transform3D(-0.79752946, -0.36609542, -0.6005763, 0.28943777, 0.65672016, -0.78467536, 0.6410487, -0.7519732, -0.39289147, -1.609451, 67.773506, 138.57202)
-collision_mask = 0
 
-[node name="Obstacle21" type="StaticBody3D" parent="Scatter" unique_id=1657870284 instance=ExtResource("8_hb1cv")]
+[node name="Obstacle21" parent="Scatter" unique_id=1657870284 instance=ExtResource("8_hb1cv")]
 transform = Transform3D(0.30673867, -0.3256456, -0.7554025, 0.508159, -0.55897576, 0.44731113, -0.6468791, -0.5935214, -0.006811159, 0.50166464, 44.22654, 29.990456)
-collision_mask = 0
 
-[node name="Obstacle22" type="StaticBody3D" parent="Scatter" unique_id=254876986 instance=ExtResource("3_0jaam")]
+[node name="Obstacle22" parent="Scatter" unique_id=254876986 instance=ExtResource("3_0jaam")]
 transform = Transform3D(0.6422765, 1.0348246, -0.5655109, 0.6616082, 0.2168501, 1.148231, 0.97618616, -0.82782716, -0.4061363, 47.662426, 41.89717, 72.22171)
-collision_mask = 0
 
-[node name="Obstacle23" type="StaticBody3D" parent="Scatter" unique_id=204274805 instance=ExtResource("3_0jaam")]
+[node name="Obstacle23" parent="Scatter" unique_id=204274805 instance=ExtResource("3_0jaam")]
 transform = Transform3D(0.014038452, 0.86879724, 0.123610295, 0.032830607, -0.12405953, 0.8682261, 0.8769323, -0.009263664, -0.034483492, -70.489426, -55.316933, 23.752945)
-collision_mask = 0
 
-[node name="Obstacle24" type="StaticBody3D" parent="Scatter" unique_id=2023275150 instance=ExtResource("4_by63t")]
+[node name="Obstacle24" parent="Scatter" unique_id=2023275150 instance=ExtResource("4_by63t")]
 transform = Transform3D(0.15852354, 0.73628753, 0.6299519, 0.18676804, 0.6031404, -0.7519493, -0.9508294, 0.24122758, -0.042676326, -29.60028, -26.661484, 138.0513)
-collision_mask = 0
 
-[node name="Obstacle25" type="StaticBody3D" parent="Scatter" unique_id=342189355 instance=ExtResource("6_vowf5")]
+[node name="Obstacle25" parent="Scatter" unique_id=342189355 instance=ExtResource("6_vowf5")]
 transform = Transform3D(1.342327, -0.3438122, 0.26775414, 0.412248, 0.72081274, -1.1411492, 0.1412469, 1.1635993, 0.7860198, 50.586456, 33.860184, -43.3179)
-collision_mask = 0
 
-[node name="Obstacle26" type="StaticBody3D" parent="Scatter" unique_id=913141209 instance=ExtResource("4_by63t")]
+[node name="Obstacle26" parent="Scatter" unique_id=913141209 instance=ExtResource("4_by63t")]
 transform = Transform3D(0.37687746, -0.6634342, 0.2500957, 0.05781861, 0.3110478, 0.7379944, -0.70664686, -0.3283805, 0.19376756, -37.85237, 81.54788, -68.27406)
-collision_mask = 0
 
-[node name="Obstacle27" type="StaticBody3D" parent="Scatter" unique_id=206799391 instance=ExtResource("6_vowf5")]
+[node name="Obstacle27" parent="Scatter" unique_id=206799391 instance=ExtResource("6_vowf5")]
 transform = Transform3D(-1.1751784, 0.14812002, -0.44598016, 0.14023338, -1.0358803, -0.7135605, -0.4485225, -0.7119652, 0.945418, -109.48378, -46.904564, 1.7476807)
-collision_mask = 0
 
-[node name="Obstacle28" type="StaticBody3D" parent="Scatter" unique_id=1179403703 instance=ExtResource("6_vowf5")]
+[node name="Obstacle28" parent="Scatter" unique_id=1179403703 instance=ExtResource("6_vowf5")]
 transform = Transform3D(-0.79604065, 0.4214538, -0.0019108342, -0.0009349355, -0.0058496287, -0.9007067, -0.42145708, -0.79602146, 0.0056072245, -117.667816, -8.249947, -95.50859)
-collision_mask = 0
 
 [node name="ScatterFar" type="Node3D" parent="." unique_id=731831875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
@@ -464,5 +437,7 @@ transform = Transform3D(2.3962836, 0.047994483, 0.4663175, 0.4548582, -0.8256022
 
 [node name="Obstacle58" parent="ScatterFar" unique_id=1813608691 instance=ExtResource("4_by63t")]
 transform = Transform3D(0.00512343, 1.0792651, -1.8143083, -1.3844632, -1.3679426, -0.81764823, -1.5936717, 1.1918362, 0.7044791, -215.41638, 153.8558, -6.04718)
+
+[node name="SpaceBackdrop" parent="." unique_id=1823748524 instance=ExtResource("20_0p01f")]
 
 [editable path="FlightNavigation3D"]

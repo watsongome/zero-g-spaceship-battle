@@ -109,6 +109,7 @@ func apply_stats(stats: ShipStats) -> void:
 	model.rotation_degrees.y = stats.model_rotation_y
 	model.scale = Vector3.ONE * stats.model_scale
 	_model_pivot.add_child(model)
+	ModelSkin.apply(model, stats.skin)
 	if stats.engine_sound != null:
 		_set_engine_stream(stats.engine_sound)
 

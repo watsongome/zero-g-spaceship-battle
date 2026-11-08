@@ -98,6 +98,7 @@ func _make_ship_preview(ship: ShipStats) -> SubViewportContainer:
 	var model := ship.model_scene.instantiate() as Node3D
 	model.scale = Vector3.ONE * ship.model_scale
 	pivot.add_child(model)
+	ModelSkin.apply(model, ship.skin)
 	create_tween().set_loops().tween_property(pivot, "rotation:y", TAU, 8.0).from(0.0)
 	return container
 

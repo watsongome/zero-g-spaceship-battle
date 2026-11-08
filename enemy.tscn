@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c25cq6myqeojb" path="res://enemy.gd" id="1_7k104"]
 [ext_resource type="PackedScene" uid="uid://jyr8rwllpswo" path="res://enemy_laser.tscn" id="2_3yqyl"]
 [ext_resource type="PackedScene" uid="uid://d14ggwbtqxilk" path="res://assets/ships/Challenger/glTF/Challenger.gltf" id="2_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://bgkia84h7srt7" path="res://assets/ships/skins/Challenger_Red.png" id="3_e1ltt"]
 [ext_resource type="Script" uid="uid://bquy88c43oh6n" path="res://enemy_state_machine.gd" id="3_epg4t"]
 [ext_resource type="Script" uid="uid://03ieenmju4d" path="res://wander_state.gd" id="4_3yqyl"]
 [ext_resource type="Texture2D" uid="uid://d30ckhpspg4vb" path="res://assets/icons/crosshair-018.png" id="4_hb8ge"]
@@ -30,6 +31,7 @@ max_health = 50
 max_speed = 30.0
 laser_scene = ExtResource("2_3yqyl")
 aim_error = 2.0
+skin = ExtResource("3_e1ltt")
 
 [node name="ModelPivot" type="Node3D" parent="." unique_id=1432644943]
 

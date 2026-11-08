@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7vbj44qwqfjo"]
+
+[ext_resource type="Script" uid="uid://dtjin3u7yfy7p" path="res://backdrop_follow.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bn7np87m4kobi" path="res://assets/environment/Planet_2.gltf" id="2_p"]
+[ext_resource type="PackedScene" uid="uid://bw0b1p0o3c0jt" path="res://assets/environment/Planet_5.gltf" id="3_p"]
+[ext_resource type="PackedScene" uid="uid://t4g361a3vbdk" path="res://assets/environment/Planet_8.gltf" id="4_p"]
+[ext_resource type="PackedScene" uid="uid://bkcyp4cmgoh5a" path="res://assets/environment/Planet_11.gltf" id="5_p"]
+
+[node name="SpaceBackdrop" type="Node3D" unique_id=189462019]
+script = ExtResource("1_script")
+
+[node name="Planet_2" parent="." unique_id=590569420 instance=ExtResource("2_p")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -1400, 500, -1800)
+
+[node name="Planet_5" parent="." unique_id=470887655 instance=ExtResource("3_p")]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 1800, -300, -900)
+
+[node name="Planet_8" parent="." unique_id=69346754 instance=ExtResource("4_p")]
+transform = Transform3D(120, 0, 0, 0, 120, 0, 0, 0, 120, 300, 900, 1700)
+
+[node name="Planet_11" parent="." unique_id=559958743 instance=ExtResource("5_p")]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, -1700, -600, 1000)

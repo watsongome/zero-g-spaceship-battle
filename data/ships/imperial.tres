@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://b2qkqjigy6iss" path="res://ship_stats.gd" id="1_stats"]
 [ext_resource type="PackedScene" uid="uid://d2gymbln6upq" path="res://assets/ships/Imperial/glTF/Imperial.gltf" id="2_model"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/spaceEngineLarge_001.ogg" id="3_engine"]
+[ext_resource type="AudioStream" uid="uid://bv6rice1aee87" path="res://assets/audio/sfx/spaceEngineLarge_001.ogg" id="3_engine"]
+[ext_resource type="Texture2D" uid="uid://ci15v6k3bcr53" path="res://assets/ships/skins/Imperial_Purple.png" id="4_7mmmd"]
 
 [resource]
 script = ExtResource("1_stats")
 display_name = "Imperial (heavy)"
 model_scene = ExtResource("2_model")
-model_scale = 0.55
 engine_sound = ExtResource("3_engine")
+model_scale = 0.55
+skin = ExtResource("4_7mmmd")
 max_speed = 32.0
 acceleration = 12.0
 max_health = 150

@@ -8,6 +8,7 @@ extends Resource
 @export var engine_sound: AudioStream
 @export var model_rotation_y: float = 180.0  # degrees; the models import facing +Z
 @export var model_scale: float = 1.0
+@export var skin: Texture2D  # optional repaint of the model
 @export var max_speed: float = 40.0
 @export var acceleration: float = 20.0
 @export var max_health: int = 100
