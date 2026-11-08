@@ -35,6 +35,7 @@ laser_scene = ExtResource("2_yg5nr")
 fire_interval = 1.6
 projectile_speed = 70.0
 aim_error = 2.0
+fire_pitch = 0.6
 
 [node name="ModelPivot" type="Node3D" parent="." unique_id=1432644943]
 

@@ -9,6 +9,7 @@ signal died(enemy: Enemy)
 
 const EXPLOSION_SCENE := preload("res://explosion.tscn")
 const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
+const FIRE_SOUND := preload("res://assets/audio/sfx/laserRetro_001.ogg")
 
 @export var max_health: int = 100
 @export var max_speed: float = 45.0
@@ -19,17 +20,20 @@ const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
 @export var chase_range: float = 100.0  # start chasing when the player is this close
 @export var attack_range: float = 50.0  # start attacking when the player is this close
 @export var lose_range: float = 160.0  # give up the chase beyond this distance
+@export var evade_health_fraction: float = 0.3  # run away at or below this health
 @export var laser_scene: PackedScene
 @export var fire_interval: float = 0.8
 @export var projectile_speed: float = 90.0  # must match the enemy laser's speed
 @export var aim_error: float = 3.0  # random miss distance in metres
 @export var trail_offset: Vector3 = Vector3(0, 0, 4)  # behind the ship (+Z is the back)
 @export var skin: Texture2D
+@export var fire_pitch: float = 1.0  # laser sound pitch; lower sounds heavier
 
 var health: int = 0
 var agent := GSAISteeringAgent.new()
 var home := GSAIAgentLocation.new()
 var _fire_cooldown: float = 0.0
+var _fire_sound: AudioStreamPlayer3D
 
 @onready var _state_machine: EnemyStateMachine = $StateMachine
 @onready var _muzzle: Marker3D = $Muzzle
@@ -44,6 +48,7 @@ func _ready() -> void:
 	home.position = global_position
 	_state_machine.setup(self)
 	_add_trail()
+	_add_fire_sound()
 	ModelSkin.apply($ModelPivot, skin)
 
 
@@ -70,6 +75,11 @@ func get_player() -> Ship:
 
 func get_navigation() -> FlightNavigation3D:
 	return get_tree().get_first_node_in_group("flight_navigation") as FlightNavigation3D
+	
+	
+## True when health is low enough that the enemy should run instead of fight.
+func is_hurt() -> bool:
+	return health <= max_health * evade_health_fraction
 
 
 ## Applies a steering acceleration: speeds up, moves and (optionally) turns the nose.
@@ -114,6 +124,8 @@ func try_fire_at(target: Node3D, target_velocity: Vector3) -> void:
 	get_tree().current_scene.add_child(laser)
 	laser.global_position = _muzzle.global_position
 	laser.look_at(aim_point)
+	_fire_sound.pitch_scale = fire_pitch * randf_range(0.9, 1.1)
+	_fire_sound.play()
 
 
 func _explode() -> void:
@@ -131,3 +143,12 @@ func _add_trail() -> void:
 	trail.lifetime = 0.35
 	trail.color = TRAIL_COLOR
 	add_child(trail)
+
+
+func _add_fire_sound() -> void:
+	_fire_sound = AudioStreamPlayer3D.new()
+	_fire_sound.stream = FIRE_SOUND
+	_fire_sound.unit_size = 20.0
+	_fire_sound.max_distance = 250.0
+	_fire_sound.volume_db = -6.0
+	_muzzle.add_child(_fire_sound)
