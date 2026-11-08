@@ -7,6 +7,9 @@ extends CharacterBody3D
 
 signal died(enemy: Enemy)
 
+const EXPLOSION_SCENE := preload("res://explosion.tscn")
+const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
+
 @export var max_health: int = 100
 @export var max_speed: float = 45.0
 @export var max_acceleration: float = 60.0
@@ -21,9 +24,6 @@ signal died(enemy: Enemy)
 @export var projectile_speed: float = 90.0  # must match the enemy laser's speed
 @export var aim_error: float = 3.0  # random miss distance in metres
 @export var trail_offset: Vector3 = Vector3(0, 0, 4)  # behind the ship (+Z is the back)
-
-const EXPLOSION_SCENE := preload("res://explosion.tscn")
-const TRAIL_COLOR := Color(1.0, 0.25, 0.4, 0.5)
 
 var health: int = 0
 var agent := GSAISteeringAgent.new()
@@ -61,6 +61,7 @@ func take_damage(amount: int) -> void:
 		died.emit(self)
 		_explode()
 		queue_free()
+
 
 func get_player() -> Ship:
 	return get_tree().get_first_node_in_group("player") as Ship

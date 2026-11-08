@@ -140,7 +140,9 @@ func _refresh() -> void:
 		else:
 			_level_buttons[i].text = level_name
 	var current_level: String = GameState.LEVELS[GameState.selected_level]["name"]
-	_summary_label.text = "Ship: %s\nLevel: %s" % [GameState.selected_ship.display_name, current_level]
+	_summary_label.text = "Ship: %s\nLevel: %s" % [
+		GameState.selected_ship.display_name, current_level
+	]
 
 
 func _on_ship_selected(index: int) -> void:

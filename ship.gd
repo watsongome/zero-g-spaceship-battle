@@ -5,6 +5,14 @@ extends CharacterBody3D
 signal health_changed(current: int, maximum: int)
 signal died
 
+const ENGINE_SOUND_PATH := "res://assets/audio/sfx/spaceEngineSmall_000.ogg"
+const ENGINE_VOLUME_DB := -10.0
+const ENGINE_PITCH_MIN := 0.8
+const ENGINE_PITCH_MAX := 1.5
+const TRAIL_COLOR := Color(0.45, 0.85, 1.0, 0.7)
+const TRAIL_OFFSET := Vector3(0, 0, 3.5)  # behind the ship (+Z is the back)
+const EXPLOSION_SCENE := preload("res://explosion.tscn")
+
 @export var max_speed: float = 40.0
 @export var acceleration: float = 20.0
 @export var turn_rate: float = 1.8  # radians per second at full stick
@@ -17,14 +25,6 @@ signal died
 @export var invulnerable_time: float = 0.75
 @export var max_health: int = 100
 @export var free_flight: bool = false  # true: turn around the ship's own axes (space levels)
-
-const ENGINE_SOUND_PATH := "res://assets/audio/sfx/spaceEngineSmall_000.ogg"
-const ENGINE_VOLUME_DB := -10.0
-const ENGINE_PITCH_MIN := 0.8
-const ENGINE_PITCH_MAX := 1.5
-const TRAIL_COLOR := Color(0.45, 0.85, 1.0, 0.7)
-const TRAIL_OFFSET := Vector3(0, 0, 3.5)  # behind the ship (+Z is the back)
-const EXPLOSION_SCENE := preload("res://explosion.tscn")
 
 var health: int = 0
 var _engine_sound: AudioStreamPlayer
@@ -55,7 +55,7 @@ func _ready() -> void:
 	trail.lifetime = 0.25
 	trail.color = TRAIL_COLOR
 	add_child(trail)
-	
+
 	_engine_sound = AudioStreamPlayer.new()
 	_engine_sound.volume_db = ENGINE_VOLUME_DB
 	add_child(_engine_sound)
@@ -64,7 +64,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var steer := _read_steering()
-
 	if free_flight:
 		# Turn around the ship's own axes, so it can loop and roll freely in space.
 		rotate_object_local(Vector3.UP, -steer.x * turn_rate * delta)
@@ -78,10 +77,13 @@ func _physics_process(delta: float) -> void:
 
 	# Ease towards top speed, then move along the nose (-Z is forward).
 	_current_speed = move_toward(_current_speed, max_speed, acceleration * delta)
-	_engine_sound.pitch_scale = lerpf(ENGINE_PITCH_MIN, ENGINE_PITCH_MAX, clampf(_current_speed / max_speed, 0.0, 1.0))
+	_engine_sound.pitch_scale = lerpf(
+		ENGINE_PITCH_MIN,
+		ENGINE_PITCH_MAX,
+		clampf(_current_speed / max_speed, 0.0, 1.0)
+	)
 	velocity = -global_transform.basis.z * _current_speed
 	move_and_slide()
-
 	_invulnerable_timer = maxf(_invulnerable_timer - delta, 0.0)
 	_check_crash()
 
@@ -90,7 +92,6 @@ func _physics_process(delta: float) -> void:
 	_model_pivot.rotation.z = lerp_angle(
 		_model_pivot.rotation.z, target_roll, bank_smoothing * delta
 	)
-
 	_fire_cooldown -= delta
 	if Input.is_action_pressed("fire") and _fire_cooldown <= 0.0:
 		_fire()
@@ -108,9 +109,9 @@ func apply_stats(stats: ShipStats) -> void:
 	model.rotation_degrees.y = stats.model_rotation_y
 	model.scale = Vector3.ONE * stats.model_scale
 	_model_pivot.add_child(model)
-	
 	if stats.engine_sound != null:
 		_set_engine_stream(stats.engine_sound)
+
 
 func take_damage(amount: int) -> void:
 	if health <= 0:

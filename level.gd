@@ -82,8 +82,8 @@ func _set_goal_active(active: bool) -> void:
 	# Deferred: enemy deaths are reported from inside a physics callback, where
 	# changing an Area's monitoring state directly is not allowed.
 	_goal.set_deferred("monitoring", active)
-	
-	
+
+
 func _goal_radius() -> float:
 	var shape := (_goal.get_node("CollisionShape3D") as CollisionShape3D).shape
 	return (shape as SphereShape3D).radius
