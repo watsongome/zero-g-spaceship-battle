@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cniibffuxttwk"]
 
-[ext_resource type="Script" path="res://main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cjjovtaakfr8b" path="res://main_menu.gd" id="1_menu"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=826559804]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=434560226]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.07, 0.12, 1)
 
-[node name="MainPanel" type="CenterContainer" parent="."]
+[node name="MainPanel" type="CenterContainer" parent="." unique_id=347434394]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,48 +28,48 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Box" type="VBoxContainer" parent="MainPanel"]
+[node name="Box" type="VBoxContainer" parent="MainPanel" unique_id=1189244617]
 custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TitleLabel" type="Label" parent="MainPanel/Box"]
+[node name="TitleLabel" type="Label" parent="MainPanel/Box" unique_id=1020564983]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "ZERO-G SPACESHIP BATTLE"
 horizontal_alignment = 1
 
-[node name="SummaryLabel" type="Label" parent="MainPanel/Box"]
+[node name="SummaryLabel" type="Label" parent="MainPanel/Box" unique_id=1655232147]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Ship / Level"
 horizontal_alignment = 1
 
-[node name="PlayButton" type="Button" parent="MainPanel/Box"]
+[node name="PlayButton" type="Button" parent="MainPanel/Box" unique_id=394814724]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Play"
 
-[node name="ShipButton" type="Button" parent="MainPanel/Box"]
+[node name="ShipButton" type="Button" parent="MainPanel/Box" unique_id=2139085096]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Select Ship"
 
-[node name="LevelButton" type="Button" parent="MainPanel/Box"]
+[node name="LevelButton" type="Button" parent="MainPanel/Box" unique_id=2067319469]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Select Level"
 
-[node name="QuitButton" type="Button" parent="MainPanel/Box"]
+[node name="QuitButton" type="Button" parent="MainPanel/Box" unique_id=1850469115]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Quit"
 
-[node name="ShipPanel" type="CenterContainer" parent="."]
+[node name="ShipPanel" type="CenterContainer" parent="." unique_id=2121710449]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -78,28 +78,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Box" type="VBoxContainer" parent="ShipPanel"]
+[node name="Box" type="VBoxContainer" parent="ShipPanel" unique_id=1189810849]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="ShipPanel/Box"]
+[node name="TitleLabel" type="Label" parent="ShipPanel/Box" unique_id=447928080]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "Select Ship"
 horizontal_alignment = 1
 
-[node name="ShipRow" type="HBoxContainer" parent="ShipPanel/Box"]
+[node name="ShipRow" type="HBoxContainer" parent="ShipPanel/Box" unique_id=1934051909]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="BackButton" type="Button" parent="ShipPanel/Box"]
+[node name="BackButton" type="Button" parent="ShipPanel/Box" unique_id=1337821623]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Back"
 
-[node name="LevelPanel" type="CenterContainer" parent="."]
+[node name="LevelPanel" type="CenterContainer" parent="." unique_id=35016453]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -108,22 +108,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Box" type="VBoxContainer" parent="LevelPanel"]
+[node name="Box" type="VBoxContainer" parent="LevelPanel" unique_id=23512832]
 custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="TitleLabel" type="Label" parent="LevelPanel/Box"]
+[node name="TitleLabel" type="Label" parent="LevelPanel/Box" unique_id=1678668781]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "Select Level"
 horizontal_alignment = 1
 
-[node name="LevelList" type="VBoxContainer" parent="LevelPanel/Box"]
+[node name="LevelList" type="VBoxContainer" parent="LevelPanel/Box" unique_id=340455924]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="BackButton" type="Button" parent="LevelPanel/Box"]
+[node name="BackButton" type="Button" parent="LevelPanel/Box" unique_id=1341425200]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28

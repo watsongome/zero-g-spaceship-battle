@@ -63,3 +63,8 @@ func _set_action(action: StringName, strength: float) -> void:
 		Input.action_press(action, strength)
 	else:
 		Input.action_release(action)
+
+
+## for when the finger was lifted while the game was paused.
+func reset() -> void:
+	_release()

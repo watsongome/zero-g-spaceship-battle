@@ -25,6 +25,7 @@ var _arrow_points := PackedVector2Array([Vector2(0, -14), Vector2(10, 10), Vecto
 var _diamond_points := PackedVector2Array(
 		[Vector2(0, -12), Vector2(12, 0), Vector2(0, 12), Vector2(-12, 0)]
 )
+var _health_label: Label
 
 @onready var _health_bar: ProgressBar = $HealthBar
 @onready var _kill_label: Label = $KillLabel
@@ -39,6 +40,10 @@ func _ready() -> void:
 	_reticle = Reticle.new()
 	add_child(_reticle)
 	_build_goal_widgets()
+	_build_health_label()
+	var pause_menu := PauseMenu.new()
+	add_child(pause_menu)
+	pause_menu.paused.connect(_on_paused)
 
 
 func _process(_delta: float) -> void:
@@ -192,6 +197,26 @@ func _place_arrow(arrow: Polygon2D, camera: Camera3D, world_position: Vector3) -
 func _on_ship_health_changed(current: int, maximum: int) -> void:
 	_health_bar.max_value = maximum
 	_health_bar.value = current
+	_health_label.text = "HEALTH  %d / %d" % [current, maximum]
+
+
+func _build_health_label() -> void:
+	_health_bar.show_percentage = false
+	_health_bar.offset_left = 16.0  # keep it off the screen edge
+	_health_bar.offset_top = 12.0
+	_health_bar.offset_right = 236.0
+	_health_bar.offset_bottom = 42.0
+	_health_label = Label.new()
+	_health_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_health_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_health_label.add_theme_font_size_override("font_size", 16)
+	_health_bar.add_child(_health_label)
+	_health_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+
+
+func _on_paused() -> void:
+	# A paused joystick misses the finger-lift, so let go of the stick here.
+	$TouchJoystick.call("reset")
 
 
 ## The aim reticle: a ring with four ticks, drawn in code so it needs no texture.

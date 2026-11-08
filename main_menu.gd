@@ -155,3 +155,11 @@ func _on_level_selected(index: int) -> void:
 	GameState.selected_level = index
 	_refresh()
 	_show_panel(_main_panel)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _main_panel.visible:
+			get_tree().quit()
+		else:
+			_show_panel(_main_panel)
