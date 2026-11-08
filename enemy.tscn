@@ -30,6 +30,7 @@ script = ExtResource("1_7k104")
 max_health = 50
 max_speed = 30.0
 laser_scene = ExtResource("2_3yqyl")
+fire_interval = 0.9
 aim_error = 2.0
 skin = ExtResource("3_e1ltt")
 

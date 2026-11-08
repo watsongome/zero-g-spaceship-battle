@@ -11,4 +11,6 @@ display_name = "Bob (balanced)"
 model_scene = ExtResource("2_model")
 engine_sound = ExtResource("3_engine")
 skin = ExtResource("4_7dkab")
+acceleration = 25.0
+max_health = 120
 metadata/_custom_type_script = "uid://b2qkqjigy6iss"
