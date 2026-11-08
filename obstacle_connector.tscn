@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b0fdgf5nd6csp" path="res://src/voxelization_target.tscn" id="1_vt"]
+[ext_resource type="PackedScene" path="res://assets/environment/Connector.gltf" id="2_model"]
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape_1"]
+points = PackedVector3Array(-9.00, -6.00, -0.00, -9.00, -4.50, -4.50, -9.00, -4.50, 4.50, -9.00, 0.00, -6.00, -9.00, 0.00, 6.00, -9.00, 4.50, -4.50, -9.00, 4.50, 4.50, -9.00, 6.00, -0.00, 0.00, -6.00, -1.50, -0.00, -6.00, 1.50, -0.00, -1.50, -6.00, -0.00, -1.50, 6.00, -0.00, 1.50, -6.00, 0.00, 1.50, 6.00, 0.00, 6.00, -1.50, -0.00, 6.00, 1.50, 9.00, -6.00, -0.00, 9.00, -4.50, -4.50, 9.00, -4.50, 4.50, 9.00, 0.00, -6.00, 9.00, -0.00, 6.00, 9.00, 4.50, -4.50, 9.00, 4.50, 4.50, 9.00, 6.00, -0.00)
+
+[node name="Obstacle" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_1")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(5.0, 0, 0, 0, 5.0, 0, 0, 0, 5.0, -5.00, -11.64, -0.00)
+
+[node name="VoxelizationTarget" parent="." instance=ExtResource("1_vt")]
+visible = true
+
+[editable path="VoxelizationTarget"]

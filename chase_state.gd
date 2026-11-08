@@ -26,7 +26,8 @@ func setup() -> void:
 
 
 func enter() -> void:
-	_refresh_timer = 0.0  # build a path straight away
+	# Random start offset, so enemies don't all call find_path in the same frame.
+	_refresh_timer = randf_range(0.0, path_refresh_time)
 
 
 func physics_update(delta: float) -> void:
