@@ -7,6 +7,8 @@ extends Node3D
 ## Keep this node at rotation 0 and scale 1.
 ## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
+const MAX_ATTEMPTS := 12  # tries per obstacle before giving up on it
+
 @export var obstacle_scenes: Array[PackedScene] = []
 @export var random_seed: int = 12345
 @export var half_extents := Vector3(200.0, 100.0, 200.0)  # area around this node
@@ -38,15 +40,19 @@ func scatter() -> void:
 		var centre := _random_point(rng)
 		var members := rng.randi_range(per_cluster.x, per_cluster.y)
 		for j in members:
-			var offset := Vector3(
-				rng.randfn(0.0, cluster_spread),
-				rng.randfn(0.0, cluster_spread * 0.6),
-				rng.randfn(0.0, cluster_spread)
-			)
-			_try_place(rng, root, placed, centre + offset)
+			for attempt in MAX_ATTEMPTS:
+				var offset := Vector3(
+					rng.randfn(0.0, cluster_spread),
+					rng.randfn(0.0, cluster_spread * 0.6),
+					rng.randfn(0.0, cluster_spread)
+				)
+				if _try_place(rng, root, placed, centre + offset):
+					break
 
 	for i in loner_count:
-		_try_place(rng, root, placed, _random_point(rng))
+		for attempt in MAX_ATTEMPTS:
+			if _try_place(rng, root, placed, _random_point(rng)):
+				break
 
 	print("Scatter: placed %d obstacles." % placed.size())
 
@@ -70,7 +76,7 @@ func _try_place(
 	root: Node,
 	placed: Array[Vector3],
 	local_position: Vector3
-) -> void:
+) -> bool:
 	# Roll the dice first so the layout stays the same even when a spot is rejected.
 	var scene := obstacle_scenes[rng.randi() % obstacle_scenes.size()]
 	var rotation_angles := Vector3(
@@ -78,12 +84,8 @@ func _try_place(
 	)
 	var uniform_scale := rng.randf_range(scale_range.x, scale_range.y)
 
-	if (
-		not _is_inside(local_position)
-		or _is_in_hole(local_position)
-		or not _is_free(local_position, placed)
-	):
-		return
+	if not _is_inside(local_position) or not _is_free(local_position, placed):
+		return false
 	var obstacle := scene.instantiate() as Node3D
 	add_child(obstacle, true)
 	obstacle.owner = root  # saves it into the level scene
@@ -91,6 +93,7 @@ func _try_place(
 	obstacle.rotation = rotation_angles
 	obstacle.scale = Vector3.ONE * uniform_scale  # uniform only, so shapes stay correct
 	placed.append(local_position)
+	return true
 
 
 func _is_inside(local_position: Vector3) -> bool:

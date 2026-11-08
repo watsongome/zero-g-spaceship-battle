@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dew66ry8ch42s"]
+
+[ext_resource type="Shader" uid="uid://c5rh6fltypee3" path="res://river.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/deep_color = Color(0.03, 0.22, 0.38, 1)
+shader_parameter/shallow_color = Color(0.12, 0.62, 0.68, 1)
+shader_parameter/sky_tint = Color(0.85, 0.72, 0.62, 1)
+shader_parameter/flow_speed = 1.5
+shader_parameter/normal_strength = 1.2
+shader_parameter/meander_amplitude = 18.0
+shader_parameter/meander_length = 220.0
+shader_parameter/width_variation = 0.25

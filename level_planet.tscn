@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bjb27e5pk8utg" path="res://level.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://db8qhfd6kvs4n" path="res://player_ship.tscn" id="2_ship"]
 [ext_resource type="PackedScene" uid="uid://bgh82g22eql6g" path="res://obstacle.tscn" id="3_boulder"]
+[ext_resource type="Material" uid="uid://dew66ry8ch42s" path="res://river_material.tres" id="4_a676y"]
 [ext_resource type="PackedScene" uid="uid://c1ygo8aa36jag" path="res://hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" uid="uid://c1axq013ak0v1" path="res://src/flight_navigation_3d.tscn" id="5_nav"]
 [ext_resource type="Script" uid="uid://dmajisj6wqgj6" path="res://src/greedy_a_star.gd" id="6_astar"]
@@ -13,6 +14,13 @@
 [ext_resource type="PackedScene" path="res://end_screen.tscn" id="11_end"]
 [ext_resource type="PackedScene" path="res://canyon_rock.tscn" id="12_wall"]
 [ext_resource type="Resource" uid="uid://dxs38x6nai8p2" path="res://level_planet_FlightNavigation3D.res" id="16_kbfma"]
+[ext_resource type="Script" uid="uid://n726cxc6iwdw" path="res://obstacle_scatter.gd" id="24_s5jj5"]
+[ext_resource type="PackedScene" path="res://obstacle_base.tscn" id="25_iybhg"]
+[ext_resource type="PackedScene" path="res://obstacle_connector.tscn" id="26_0wxwf"]
+[ext_resource type="PackedScene" path="res://obstacle_dome.tscn" id="27_bm32v"]
+[ext_resource type="PackedScene" path="res://obstacle_rock_small.tscn" id="28_cuix8"]
+[ext_resource type="PackedScene" path="res://obstacle_rock_tall.tscn" id="29_jr6vf"]
+[ext_resource type="PackedScene" path="res://obstacle_solar.tscn" id="30_ntlbi"]
 [ext_resource type="PackedScene" uid="uid://bocopnloq2dil" path="res://assets/environment/Tree_Spikes_1.gltf" id="d0_Tree_Spikes_1"]
 [ext_resource type="PackedScene" uid="uid://dmcf7dc028v8m" path="res://assets/environment/Tree_Blob_1.gltf" id="d1_Tree_Blob_1"]
 [ext_resource type="PackedScene" uid="uid://cdkawt5wf7qu6" path="res://assets/environment/Tree_Lava_1.gltf" id="d2_Tree_Lava_1"]
@@ -36,10 +44,13 @@ sky_material = SubResource("Sky_mat")
 background_mode = 2
 sky = SubResource("Sky_main")
 ambient_light_source = 3
+tonemap_mode = 3
 fog_enabled = true
 fog_light_color = Color(0.9, 0.68, 0.5, 1)
-fog_density = 0.0025
+fog_density = 0.0018
 fog_sky_affect = 0.4
+adjustment_enabled = true
+adjustment_saturation = 1.15
 
 [sub_resource type="BoxShape3D" id="Shape_ground"]
 size = Vector3(1400, 4, 1400)
@@ -58,6 +69,8 @@ roughness = 0.25
 [sub_resource type="PlaneMesh" id="Mesh_river"]
 material = SubResource("Mat_river")
 size = Vector2(40, 600)
+subdivide_width = 8
+subdivide_depth = 120
 
 [sub_resource type="Resource" id="Pathfinder_main"]
 script = ExtResource("6_astar")
@@ -65,14 +78,15 @@ metadata/_custom_type_script = "uid://dmajisj6wqgj6"
 
 [node name="Main" type="Node3D" unique_id=1169661443]
 script = ExtResource("1_level")
-kills_required = 4
+kills_required = 5
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=846121838]
 environment = SubResource("Env_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1442955748]
 transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
-light_energy = 1.2
+light_color = Color(1, 0.96857667, 0.91627353, 1)
+light_energy = 1.5
 
 [node name="Ship" parent="." unique_id=493691097 instance=ExtResource("2_ship")]
 
@@ -90,6 +104,7 @@ mesh = SubResource("Mesh_ground")
 
 [node name="River" type="MeshInstance3D" parent="." unique_id=1295970924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -44.85, -130)
+material_override = ExtResource("4_a676y")
 mesh = SubResource("Mesh_river")
 
 [node name="Walls" type="Node3D" parent="." unique_id=130611820]
@@ -287,9 +302,73 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 20, -175)
 [node name="Enemy4" parent="." unique_id=494028860 instance=ExtResource("9_gunship")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 25, -205)
 
+[node name="Enemy5" parent="." unique_id=690337254 instance=ExtResource("8_fighter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 15, -135)
+
+[node name="Enemy6" parent="." unique_id=1032904413 instance=ExtResource("9_gunship")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 5, -150)
+
+[node name="Enemy7" parent="." unique_id=31858386 instance=ExtResource("8_fighter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20, -240)
+
+[node name="Enemy8" parent="." unique_id=1581673720 instance=ExtResource("9_gunship")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 10, -230)
+
 [node name="GoalZone" parent="." unique_id=1275951925 instance=ExtResource("10_goal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -255)
 
 [node name="EndScreen" parent="." unique_id=1888011429 instance=ExtResource("11_end")]
+
+[node name="Scatter" type="Node3D" parent="." unique_id=1910536547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15, -130)
+script = ExtResource("24_s5jj5")
+obstacle_scenes = Array[PackedScene]([ExtResource("3_boulder"), ExtResource("25_iybhg"), ExtResource("26_0wxwf"), ExtResource("27_bm32v"), ExtResource("28_cuix8"), ExtResource("29_jr6vf"), ExtResource("30_ntlbi")])
+half_extents = Vector3(60, 30, 120)
+cluster_count = 3
+per_cluster = Vector2i(2, 3)
+loner_count = 4
+scale_range = Vector2(0.7, 1.2)
+keep_clear_points = PackedVector3Array(0, 0, 0, 0, 0, -255, -15, 25, -95, 10, -5, -125, -5, 20, -175, 5, 25, -205, 40, 15, -135, -30, 5, -150, 30, 20, -240, -35, 10, -230)
+keep_clear_radius = 28.0
+
+[node name="Obstacle" type="StaticBody3D" parent="Scatter" unique_id=1521469853 instance=ExtResource("26_0wxwf")]
+transform = Transform3D(-0.5735471, 0.5409145, -0.12240532, -0.5237981, -0.47048247, 0.37524614, 0.1822281, 0.3501223, 0.6933507, 42.93507, 3.5001798, -98.565414)
+collision_mask = 0
+
+[node name="Obstacle2" type="StaticBody3D" parent="Scatter" unique_id=690858672 instance=ExtResource("30_ntlbi")]
+transform = Transform3D(0.68559116, -0.22383335, 0.060848527, -0.009796338, 0.16175354, 0.70539284, -0.23174971, -0.6690094, 0.15019196, -54.342373, -25.875328, -104.05458)
+collision_mask = 0
+
+[node name="Obstacle3" type="StaticBody3D" parent="Scatter" unique_id=1853135913 instance=ExtResource("26_0wxwf")]
+transform = Transform3D(0.46004096, -0.36380967, -0.8027064, 0.6389455, 0.7613376, 0.021127472, 0.6069956, -0.5256808, 0.5861304, -24.149845, -3.528778, -62.359978)
+collision_mask = 0
+
+[node name="Obstacle4" type="StaticBody3D" parent="Scatter" unique_id=823175746 instance=ExtResource("29_jr6vf")]
+transform = Transform3D(-0.8770013, 0.30485776, -0.12423221, -0.017171029, -0.39538962, -0.8490438, -0.32875073, -0.79261076, 0.3757581, 19.586657, 23.732815, -32.37963)
+collision_mask = 0
+
+[node name="Obstacle5" type="StaticBody3D" parent="Scatter" unique_id=110967317 instance=ExtResource("29_jr6vf")]
+transform = Transform3D(0.41895452, 0.67059964, 0.18817869, -0.6870323, 0.36180097, 0.24025942, 0.114462435, -0.28290308, 0.75332737, 1.8249931, -17.140553, 17.561813)
+collision_mask = 0
+
+[node name="Obstacle6" type="StaticBody3D" parent="Scatter" unique_id=1368540441 instance=ExtResource("27_bm32v")]
+transform = Transform3D(0.13549575, -0.03840066, 0.7115855, 0.27802467, -0.66408473, -0.08877705, 0.65614843, 0.28931725, -0.109326795, -37.030937, -8.080752, 1.4109039)
+collision_mask = 0
+
+[node name="Obstacle7" type="StaticBody3D" parent="Scatter" unique_id=2003883677 instance=ExtResource("29_jr6vf")]
+transform = Transform3D(-0.588164, 0.5334234, 0.18515117, 0.15581657, -0.10363815, 0.79356074, 0.5427178, 0.60784614, -0.027179243, -3.519104, -15.83283, 60.441345)
+collision_mask = 0
+
+[node name="Obstacle8" type="StaticBody3D" parent="Scatter" unique_id=368754867 instance=ExtResource("25_iybhg")]
+transform = Transform3D(0.035388637, 0.8014272, -0.0276911, -0.79446363, 0.031271875, -0.110246725, -0.10899503, 0.03226798, 0.7945965, -44.980423, -11.160055, 79.9993)
+collision_mask = 0
+
+[node name="Obstacle9" type="StaticBody3D" parent="Scatter" unique_id=1171305992 instance=ExtResource("27_bm32v")]
+transform = Transform3D(1.0116968, -0.075094014, -0.08570548, -0.055604223, -0.9937258, 0.21431814, -0.0994621, -0.20829064, -0.9915832, 44.1474, -22.956161, -50.38047)
+collision_mask = 0
+
+[node name="Obstacle10" type="StaticBody3D" parent="Scatter" unique_id=1937217668 instance=ExtResource("29_jr6vf")]
+transform = Transform3D(-0.72396064, -0.60761064, -0.58698344, 0.7925192, -0.7562284, -0.19465682, -0.2926663, -0.54478186, 0.9248883, 43.143486, -23.445723, 73.77281)
+collision_mask = 0
 
 [editable path="FlightNavigation3D"]

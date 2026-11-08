@@ -39,6 +39,9 @@ var _fire_cooldown: float = 0.0
 var _fire_sound: AudioStreamPlayer3D
 var _separation: GSAISeparation
 var _separation_accel := GSAITargetAcceleration.new()
+var _flash_material: StandardMaterial3D
+var _flash_tween: Tween
+var _model_meshes: Array[Node] = []
 
 @onready var _state_machine: EnemyStateMachine = $StateMachine
 @onready var _muzzle: Marker3D = $Muzzle
@@ -60,6 +63,7 @@ func _ready() -> void:
 	_add_trail()
 	_add_fire_sound()
 	ModelSkin.apply($ModelPivot, skin)
+	_setup_hit_flash()
 
 
 func _physics_process(delta: float) -> void:
@@ -77,6 +81,8 @@ func take_damage(amount: int) -> void:
 		died.emit(self)
 		_explode()
 		queue_free()
+	else:
+		_flash_hit()
 
 
 func get_player() -> Ship:
@@ -163,6 +169,31 @@ func _add_trail() -> void:
 	trail.lifetime = 0.35
 	trail.color = TRAIL_COLOR
 	add_child(trail)
+	
+	
+func _setup_hit_flash() -> void:
+	_model_meshes = $ModelPivot.find_children("*", "MeshInstance3D", true, false)
+	_flash_material = StandardMaterial3D.new()
+	_flash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_flash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_flash_material.albedo_color = Color(1.0, 1.0, 1.0, 0.0)
+
+
+## Flashes the whole ship white for a moment, then removes the overlay again.
+func _flash_hit() -> void:
+	if _flash_tween != null:
+		_flash_tween.kill()
+	for mesh in _model_meshes:
+		(mesh as MeshInstance3D).material_overlay = _flash_material
+	_flash_material.albedo_color.a = 0.7
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_flash_material, "albedo_color:a", 0.0, 0.12)
+	_flash_tween.tween_callback(_clear_flash)
+
+
+func _clear_flash() -> void:
+	for mesh in _model_meshes:
+		(mesh as MeshInstance3D).material_overlay = null
 
 
 func _add_fire_sound() -> void:
