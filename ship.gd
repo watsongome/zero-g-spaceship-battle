@@ -131,6 +131,7 @@ func _destroy() -> void:
 	# Deferred: death can be triggered from inside a physics callback (a laser hit).
 	get_tree().current_scene.add_child.call_deferred(explosion)
 	_model_pivot.visible = false
+	_exhaust.stop()
 	_engine_sound.stop()
 	set_physics_process(false)  # no more flying, steering or shooting
 

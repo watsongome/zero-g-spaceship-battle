@@ -11,7 +11,7 @@ var _radius: float = 0.0
 
 func _ready() -> void:
 	_radius = _pad.size.x * 0.5
-	_reset_nub()
+	_reset_nub.call_deferred()  # wait for the bottom-left anchors to settle
 
 
 func _input(event: InputEvent) -> void:

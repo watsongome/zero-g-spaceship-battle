@@ -118,42 +118,52 @@ layer_count = 5
 [node name="Enemy" parent="." unique_id=690337254 instance=ExtResource("10_0p01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -40)
 max_acceleration = 20.0
+fire_interval = 0.3
 
 [node name="Enemy2" parent="." unique_id=780925104 instance=ExtResource("10_0p01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -70)
 max_acceleration = 20.0
+fire_interval = 0.3
 
 [node name="Enemy3" parent="." unique_id=34939776 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -90)
 max_acceleration = 25.0
+fire_interval = 0.5
 
 [node name="Enemy4" parent="." unique_id=1755527858 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 10, -90)
 max_acceleration = 25.0
+fire_interval = 0.5
 
 [node name="Enemy5" parent="." unique_id=2104498329 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, 90)
 max_acceleration = 25.0
+fire_interval = 0.5
 
 [node name="Enemy6" parent="." unique_id=1206581507 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 60, -90)
 max_acceleration = 25.0
+fire_interval = 0.5
 
 [node name="Enemy7" parent="." unique_id=2009330491 instance=ExtResource("10_0p01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 20, -150)
 max_acceleration = 20.0
+fire_interval = 0.3
 
 [node name="Enemy8" parent="." unique_id=1245739681 instance=ExtResource("10_0p01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 60, 60)
 max_acceleration = 20.0
+fire_interval = 0.3
 
 [node name="Enemy9" parent="." unique_id=297543459 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 0, -175)
 max_acceleration = 25.0
+fire_interval = 0.5
 
 [node name="Enemy10" parent="." unique_id=617100450 instance=ExtResource("11_vowf5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170, -40, -230)
 max_acceleration = 25.0
+fire_interval = 0.5
 
 [node name="GoalZone" parent="." unique_id=1567338308 instance=ExtResource("12_riagl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)

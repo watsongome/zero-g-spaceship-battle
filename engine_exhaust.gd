@@ -30,6 +30,13 @@ func _process(delta: float) -> void:
 	_plume.emitting = intensity > 0.05
 
 
+## Switches the engine off and removes the flame at once, for when the ship is destroyed.
+func stop() -> void:
+	visible = false
+	_plume.emitting = false
+	set_process(false)  # so _process does not switch the particles back on
+
+
 func _make_glow() -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * 1.0 * size
