@@ -1,7 +1,6 @@
 class_name ShipStats
 extends Resource
 ## Data for one player ship: shown on the selection screen, applied to the Ship at level start.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 @export var display_name: String = ""
 @export var model_scene: PackedScene

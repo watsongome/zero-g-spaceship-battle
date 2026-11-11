@@ -2,7 +2,6 @@ class_name Hud
 extends CanvasLayer
 ## HUD: health bar, kill counter, level timer, status message, aim reticle,
 ## arrows at the screen edge for enemies you cannot see, and a marker for the goal.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const ARROW_MARGIN := 48.0
 const ARROW_COLOR := Color(1.0, 0.35, 0.25, 0.9)

@@ -1,7 +1,6 @@
 extends Node3D
 ## Level script: applies the chosen ship, tracks the kill goal and the clock,
 ## and ends the level when the player wins or dies.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 @export var kills_required: int = 3
 @export var free_flight: bool = false

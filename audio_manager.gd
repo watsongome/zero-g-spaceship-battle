@@ -3,7 +3,6 @@ extends Node
 ## effects, and gives every button in the game a click sound.
 ## Music: Florian Stracker, "8-Bit Video Game Music" (provided course asset).
 ## Sound effects: Kenney Sci-Fi Sounds (provided course asset).
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const MENU_MUSIC := "res://assets/audio/music_menu.ogg"
 const LEVEL_MUSIC := "res://assets/audio/music_level.ogg"
