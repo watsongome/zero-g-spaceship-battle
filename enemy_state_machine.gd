@@ -3,7 +3,6 @@ extends Node
 ## Finite State Machine: runs the current state and switches on request.
 ## Pattern from the GDQuest FSM tutorial:
 ## https://www.gdquest.com/tutorial/godot/design-patterns/finite-state-machine/
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 @export var initial_state: EnemyState
 

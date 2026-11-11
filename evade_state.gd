@@ -3,7 +3,6 @@ extends EnemyState
 ## Evade: a badly hurt enemy runs from the player until it is far enough away.
 ## Uses the GDQuest Steering AI Framework (MIT licence): Evade, which flees from
 ## where the player is going to be, not just from where the player is now.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 @export var safe_distance: float = 170.0  # return to Wander beyond this distance
 

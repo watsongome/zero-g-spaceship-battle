@@ -2,7 +2,6 @@ class_name ChaseState
 extends EnemyState
 ## Chase: follow a navigation path to the player, or seek directly if no path.
 ## Uses the GDQuest Steering AI Framework (MIT licence) and Flight Navigation 3D.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 @export var path_refresh_time: float = 0.5
 @export var path_offset: float = 12.0  # how far ahead along the path to aim

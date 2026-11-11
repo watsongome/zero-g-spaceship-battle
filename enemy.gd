@@ -3,7 +3,6 @@ extends CharacterBody3D
 ## Enemy ship: health, death, movement and weapons. Decisions come from a state machine.
 ## Steering uses the GDQuest Godot Steering AI Framework (MIT licence):
 ## https://github.com/GDQuest/godot-steering-ai-framework
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 signal died(enemy: Enemy)
 

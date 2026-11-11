@@ -2,7 +2,6 @@ class_name EndScreen
 extends CanvasLayer
 ## Overlay shown when a level ends: a title, one line of info and two buttons.
 ## The tree is paused while it is visible; this node keeps running (Process Mode: Always).
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 signal replay_pressed
 signal menu_pressed
