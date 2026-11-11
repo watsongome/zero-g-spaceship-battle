@@ -5,7 +5,6 @@ extends Node3D
 ## into the level scene as ordinary static nodes (the navigation bake needs that).
 ## Press "Scatter" in the Inspector. The same seed always gives the same layout.
 ## Keep this node at rotation 0 and scale 1.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const MAX_ATTEMPTS := 12  # tries per obstacle before giving up on it
 

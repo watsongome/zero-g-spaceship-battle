@@ -2,10 +2,10 @@ class_name PauseMenu
 extends CanvasLayer
 ## Pause button, pause overlay (Resume / Restart / Main Menu) and the shortcuts:
 ## Esc on a computer, the Back button on Android. Everything is built in code.
-## The background blur is a screenshot shrunk to a few pixels and stretched back up.
+## The background blur 
 ## This node keeps running while the tree is paused (Process Mode: Always).
-## Android back button: Project Settings > Application > Config > Quit On Go Back must be off.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
+
+
 
 signal paused
 

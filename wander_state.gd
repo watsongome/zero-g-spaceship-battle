@@ -2,7 +2,6 @@ class_name WanderState
 extends EnemyState
 ## Wander: roam around the start point until the player comes close.
 ## Uses the GDQuest Steering AI Framework (MIT licence).
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 var _acceleration := GSAITargetAcceleration.new()
 var _wander: WanderBehavior

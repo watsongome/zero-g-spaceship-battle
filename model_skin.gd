@@ -2,7 +2,6 @@ class_name ModelSkin
 extends RefCounted
 ## Helper: repaints a 3D model by swapping the albedo texture on a copy of each material.
 ## Copies are used so the shared imported material (and other ships) stay untouched.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 
 static func apply(model: Node3D, skin: Texture2D) -> void:

@@ -1,7 +1,6 @@
 extends Node
 ## Autoload singleton: remembers the chosen ship and level between scenes
 ## and handles scene changes (menu <-> level).
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const MAIN_MENU_SCENE := "res://main_menu.tscn"
 const SHIP_PATHS: Array[String] = [

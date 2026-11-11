@@ -1,7 +1,6 @@
 extends Area3D
 ## Laser bolt: flies straight and damages the first thing it hits.
 ## It also adds a soft glowing shell around itself, in the colour of its mesh.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const GLOW_RADIUS := 0.25
 const GLOW_LENGTH := 3.8

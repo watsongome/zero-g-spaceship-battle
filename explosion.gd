@@ -1,7 +1,6 @@
 extends Node3D
 ## One-shot explosion: fireball and sparks (CPUParticles3D), a short light flash
 ## and a sound. It removes itself when the effect is over.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const LIFETIME := 1.5
 

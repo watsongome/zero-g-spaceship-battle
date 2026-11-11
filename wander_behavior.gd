@@ -3,7 +3,6 @@ extends GSAISteeringBehavior
 ## 3D wander: steers towards a point that drifts randomly on a sphere ahead.
 ## Concept: Craig Reynolds, "Steering Behaviors For Autonomous Characters" (1999).
 ## Built on GDQuest's GSAISteeringBehavior (MIT licence).
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 var circle_distance: float = 25.0  # how far ahead the wander sphere sits
 var circle_radius: float = 12.0  # size of the sphere the target drifts on
