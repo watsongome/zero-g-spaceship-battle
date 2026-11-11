@@ -31,6 +31,7 @@ var _engine_sound: AudioStreamPlayer
 var _current_speed: float = 0.0
 var _fire_cooldown: float = 0.0
 var _invulnerable_timer: float = 0.0
+var _exhaust: EngineExhaust
 var _was_touching: bool = false
 var _yaw: float = 0.0
 var _pitch: float = 0.0
@@ -49,12 +50,10 @@ func _ready() -> void:
 	add_to_group("player")
 	_yaw = rotation.y
 	_pitch = rotation.x
-	var trail := RibbonTrail.new()
-	trail.offset = TRAIL_OFFSET
-	trail.width = 0.7
-	trail.lifetime = 0.25
-	trail.color = TRAIL_COLOR
-	add_child(trail)
+	_exhaust = EngineExhaust.new()
+	_exhaust.position = TRAIL_OFFSET
+	_exhaust.color = TRAIL_COLOR
+	add_child(_exhaust)
 
 	_engine_sound = AudioStreamPlayer.new()
 	_engine_sound.volume_db = ENGINE_VOLUME_DB
@@ -77,6 +76,7 @@ func _physics_process(delta: float) -> void:
 
 	# Ease towards top speed, then move along the nose (-Z is forward).
 	_current_speed = move_toward(_current_speed, max_speed, acceleration * delta)
+	_exhaust.intensity = _current_speed / max_speed
 	_engine_sound.pitch_scale = lerpf(
 		ENGINE_PITCH_MIN,
 		ENGINE_PITCH_MAX,

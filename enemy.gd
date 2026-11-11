@@ -163,12 +163,12 @@ func _explode() -> void:
 
 
 func _add_trail() -> void:
-	var trail := RibbonTrail.new()
-	trail.offset = trail_offset
-	trail.width = 0.6
-	trail.lifetime = 0.35
-	trail.color = TRAIL_COLOR
-	add_child(trail)
+	var exhaust := EngineExhaust.new()
+	exhaust.position = trail_offset
+	exhaust.color = TRAIL_COLOR
+	exhaust.size = 0.9
+	exhaust.particle_amount = 24  # fewer particles: there can be ten enemies
+	add_child(exhaust)
 	
 	
 func _setup_hit_flash() -> void:

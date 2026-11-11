@@ -1,7 +1,7 @@
 extends Node3D
 ## Distant backdrop: follows the player's position (never its rotation), so the
 ## planets stay at a fixed distance no matter how far the ship flies.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
+
 
 func _ready() -> void:
 	top_level = true  # ignore the parent's transform

@@ -1,6 +1,5 @@
 extends Control
 ## Main menu: Play, ship select (with stats) and level select, as sub-panels.
-## AI assistance: written with Claude (Anthropic) for COM415, reviewed by me.
 
 const SPEED_BAR_MAX := 60.0
 const ACCELERATION_BAR_MAX := 40.0
@@ -42,12 +41,12 @@ func _build_ship_cards() -> void:
 	for i in GameState.ships.size():
 		var ship := GameState.ships[i]
 		var card := VBoxContainer.new()
-		card.custom_minimum_size = Vector2(300, 0)
+		card.custom_minimum_size = Vector2(330, 0)
 		card.add_theme_constant_override("separation", 4)
 		_ship_row.add_child(card)
 
 		var name_label := Label.new()
-		name_label.text = ship.display_name
+		name_label.text = ship.display_name.replace(" (", "\n(")
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.add_theme_font_size_override("font_size", FONT_SIZE + 6)
 		card.add_child(name_label)

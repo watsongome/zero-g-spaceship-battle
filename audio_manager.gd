@@ -1,8 +1,8 @@
 extends Node
 ## Autoload: plays background music with cross-fades, plays one-shot sound
 ## effects, and gives every button in the game a click sound.
-## Music: Florian Stracker, "8-Bit Video Game Music" (provided course asset).
-## Sound effects: Kenney Sci-Fi Sounds (provided course asset).
+## Music: Florian Stracker, "8-Bit Video Game Music".
+## Sound effects: Kenney Sci-Fi Sounds.
 
 const MENU_MUSIC := "res://assets/audio/music_menu.ogg"
 const LEVEL_MUSIC := "res://assets/audio/music_level.ogg"
@@ -27,10 +27,9 @@ func _ready() -> void:
 	_music_player = AudioStreamPlayer.new()
 	_music_player.volume_db = SILENT_DB
 	add_child(_music_player)
-	# Buttons added from now on get a click sound...
+	# Buttons added from now on get a click sound.
 	get_tree().node_added.connect(_on_node_added)
-	# ...and so do the ones that already exist (the first scene is added before
-	# autoloads are ready, so it would be missed otherwise).
+	# ...and so do the ones that already exist.
 	_hook_existing_buttons(get_tree().root)
 
 
